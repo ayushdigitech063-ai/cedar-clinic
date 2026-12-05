@@ -1,0 +1,6 @@
+- Phone language controls use a standalone floating popover below the tablet breakpoint; tablet menu options stay in normal document flow so neither control is clipped.
+- Initialize translations with a stable SSR default, restore only explicitly saved choices from the versioned preference key after hydration, and persist active selections; ignore legacy keys and browser detection to avoid forced-language regressions.
+- Keep language preference validation in the browser-safe language-preference module with focused tests so defaults and persisted-choice rules are independently verifiable.
+- Create translation instances per root shell and supply them through I18nextProvider, never a mutable module singleton, to isolate SSR language state across requests and keep hydration consistent.
+- Cardiology page and booking labels use src/lib/cardiology-services.ts and existing locale keys; persisted service names match that catalog to prevent label drift.
+- Booking assigns only doctors matching the selected category; never borrow another specialty's doctor or invent working hours.

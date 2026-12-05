@@ -1,0 +1,7 @@
+project_id = "tgdwtkknawoqosrqeetq"
+
+[functions.send-booking-confirmation]
+verify_jwt = false
+
+[functions.send-contact-message]
+verify_jwt = false

@@ -1,0 +1,151 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Georgia", serif;
+  --font-sans: "Georgia", serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sage: var(--sage);
+  --color-cedar: var(--cedar);
+  --color-mist: var(--mist);
+  --color-blush: var(--blush);
+  --color-control-contrast: var(--control-contrast);
+}
+
+
+:root {
+  --radius: 0.75rem;
+  /* clean white background */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.22 0.03 240);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.03 240);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.03 240);
+
+  /* calm clinical blue */
+  --primary: oklch(0.34 0.14 250);
+  --primary-foreground: oklch(0.985 0 0);
+
+  --secondary: oklch(0.93 0.02 250);
+  --secondary-foreground: oklch(0.28 0.05 250);
+
+  --muted: oklch(0.95 0.015 250);
+  --muted-foreground: oklch(0.48 0.02 250);
+
+  --accent: oklch(0.85 0.04 250);
+  --accent-foreground: oklch(0.28 0.05 250);
+
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.985 0 0);
+
+  --border: oklch(0.88 0.02 250);
+  --input: oklch(0.88 0.02 250);
+  --ring: oklch(0.55 0.1 245);
+
+  --sage: oklch(0.78 0.05 155);
+  --cedar: oklch(0.55 0.06 145);
+  --mist: oklch(0.93 0.025 250);
+  --blush: oklch(0.92 0.035 30);
+  --control-contrast: #FFFFFF;
+  --header-menu-backing: rgb(0 0 0 / 38%);
+  --header-menu-backing-hover: rgb(0 0 0 / 52%);
+}
+
+.header-menu-toggle {
+  color: var(--control-contrast);
+  background-color: var(--header-menu-backing);
+}
+.header-menu-toggle:hover {
+  color: var(--control-contrast);
+  background-color: var(--header-menu-backing-hover);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  max-width: 100rem;
+  @media (min-width: 768px) { padding-inline: 2.5rem; }
+}
+
+@utility header-x {
+  width: 100%;
+  padding-inline: 1.25rem;
+  @media (min-width: 1024px) { padding-inline: 3rem; }
+  @media (min-width: 1600px) { padding-inline: 4rem; }
+}
+
+
+@utility marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: ticker 35s linear infinite;
+}
+
+.marquee-track:hover,
+.marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+[dir="rtl"] .marquee-track {
+  animation-direction: reverse;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-25%); }
+}
+
+/* Arabic typography fallback: Georgia doesn't cover Arabic well */
+[dir="rtl"] body,
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4 {
+  font-family: "Segoe UI", "Tahoma", "Arial", system-ui, sans-serif;
+}

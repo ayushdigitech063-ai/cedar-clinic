@@ -1,0 +1,526 @@
+{
+  "nav": {
+    "dental": "Odontología",
+    "dermatology": "Dermatología",
+    "internalMedicine": "Medicina Interna",
+    "gynecology": "Ginecología",
+    "plasticSurgery": "Cirugía Plástica",
+    "pediatric": "Pediatría",
+    "cardiology": "Cardiología",
+    "psychiatry": "Psiquiatría",
+    "doctors": "Médicos",
+    "contact": "Contacto",
+    "blog": "Perspectivas",
+    "booking": "Reservar",
+    "home": "Inicio Cedar Clinic",
+    "menu": "Menú",
+    "language": "Idioma",
+    "services": "Servicios"
+  },
+  "footer": {
+    "tagline": "Una clínica médica moderna y serena en Salmiya. Ocho especialidades ahora, con más próximamente.",
+    "services": "Servicios",
+    "clinic": "Clínica",
+    "visit": "Visita",
+    "ourDoctors": "Nuestros Médicos",
+    "followUs": "Síguenos",
+    "dentistry": "Odontología",
+    "dermatologyLabel": "Dermatología",
+    "plasticSurgery": "Cirugía Plástica",
+    "pediatric": "Pediatría",
+    "cardiology": "Cardiología",
+    "psychiatry": "Psiquiatría",
+    "address": "Salmiya 20002, Kuwait",
+    "rights": "Todos los derechos reservados.",
+    "location": "Salmiya, Kuwait"
+  },
+  "home": {
+    "eyebrow": "Salmiya, Kuwait",
+    "titleLine1": "Ocho especialidades.",
+    "titleLine2": "Una clínica serena.",
+    "intro": "Atención médica que no te envía a ningún otro lugar.",
+    "meetDoctors": "Conoce a los médicos",
+    "specialtiesEyebrow": "Especialidades",
+    "specialtiesTitle": "Ocho prácticas ahora, más en camino.",
+    "learnMore": "Ver detalles del servicio",
+    "cards": {
+      "dental": "Sonrisas sanas, desde limpiezas hasta implantes.",
+      "dermatology": "Tratamientos que respetan tu piel.",
+      "internal": "Cuidado adulto, diabetes, chequeos.",
+      "gynecology": "Salud de la mujer en cada etapa.",
+      "plasticSurgery": "Mejoras quirúrgicas y no quirúrgicas sutiles.",
+      "pediatric": "Atención tranquila y amigable para niños.",
+      "cardiology": "Chequeos cardíacos, revisión de riesgos y seguimiento.",
+      "psychiatry": "Apoyo discreto para la salud mental."
+    },
+    "marquee": {
+      "dentistry": "Odontología",
+      "dermatology": "Dermatología",
+      "internal": "Medicina Interna",
+      "gynecology": "Ginecología"
+    },
+    "stats": {
+      "patients": "Pacientes atendidos",
+      "years": "Años de experiencia",
+      "rating": "Valoración en Google",
+      "specialties": "Especialidades"
+    },
+    "ctaTitle": "Reserve su visita hoy",
+    "ctaBody": "Salmiya, Kuwait. De sábado a jueves, de 9:00 a 21:00."
+  },
+  "dental": {
+    "eyebrow": "Odontología",
+    "title": "Una visita al dentista que por fin es fácil.",
+    "intro": "Atención dental integral en Cedar Clinic, desde chequeos de rutina hasta tratamientos estéticos. Tu sonrisa es nuestra prioridad, con atención personalizada y la última tecnología.",
+    "realResultsEyebrow": "Resultados reales",
+    "realResultsTitle": "Un caso de blanqueamiento, desliza para comparar.",
+    "realResultsCaption": "Un paciente real de Cedar Clinic. Desliza para ver antes y después.",
+    "listEyebrow": "Qué tratamos",
+    "listTitle": "Ocho servicios enfocados.",
+    "listIntro": "Sin catálogos largos. Hacemos bien esto y derivamos cuando corresponde.",
+    "items": {
+      "braces": {
+        "t": "Ortodoncia",
+        "d": "Alinea tus dientes con opciones fijas o discretas que se adapten a ti."
+      },
+      "general": {
+        "t": "Odontología General",
+        "d": "Revisiones, empastes y mantenimiento diario bien hechos."
+      },
+      "implants": {
+        "t": "Implantes",
+        "d": "Reemplazo de un diente o arcada completa, planificado en clínica."
+      },
+      "surgery": {
+        "t": "Cirugía Oral",
+        "d": "Extracciones y cirugías con precisión y seguimiento claro."
+      },
+      "root": {
+        "t": "Endodoncia y Coronas",
+        "d": "Salva los dientes dañados y protégelos con coronas a medida."
+      },
+      "alignment": {
+        "t": "Alineación",
+        "d": "Alineadores transparentes y ortodoncia adaptada a tu mordida."
+      },
+      "veneers": {
+        "t": "Carillas y coronas",
+        "d": "Carillas y coronas naturales que devuelven forma y confianza."
+      }
+    }
+  },
+  "dermatology": {
+    "eyebrow": "Dermatología",
+    "title": "Resultados sutiles, con base científica.",
+    "intro": "Rejuvenece tu piel en Cedar Clinic con servicios dermatológicos expertos adaptados a tus necesidades, del acné a procedimientos estéticos.",
+    "listEyebrow": "Tratamientos",
+    "listTitle": "Un menú corto, hecho con cuidado.",
+    "listIntro": "Cada protocolo se revisa según tu historial cutáneo antes de comenzar.",
+    "items": {
+      "aesthetic": {
+        "t": "Dermatología Estética",
+        "d": "Una evaluación completa que lleva a un plan claro, no a una venta."
+      },
+      "botox": {
+        "t": "Botox",
+        "d": "Líneas de expresión suavizadas manteniendo tu movimiento natural."
+      },
+      "fillers": {
+        "t": "Rellenos",
+        "d": "Volumen y contorno sutiles, moldeados para parecerte a ti."
+      },
+      "meso": {
+        "t": "Mesoterapia",
+        "d": "Infusiones de vitaminas para iluminar la piel apagada."
+      },
+      "peeling": {
+        "t": "Peeling",
+        "d": "Exfoliación controlada para alisar la textura y unificar el tono."
+      },
+      "prp": {
+        "t": "PRP",
+        "d": "Tus propios factores de crecimiento para estimular colágeno."
+      },
+      "booster": {
+        "t": "Booster de piel",
+        "d": "Hidratación profunda que mejora líneas finas y da luminosidad."
+      }
+    }
+  },
+  "internal": {
+    "eyebrow": "Medicina Interna",
+    "title": "Medicina para adultos, sin prisa.",
+    "intro": "Optimiza tu salud en Cedar Clinic. Nuestros servicios de medicina interna ofrecen atención integral con planes personalizados.",
+    "listEyebrow": "Qué tratamos",
+    "listTitle": "Atención integral para adultos.",
+    "listIntro": "Desde enfermedades crónicas hasta cuadros agudos, cubrimos un amplio rango de necesidades.",
+    "items": {
+      "allergies": {
+        "t": "Alergias",
+        "d": "Pruebas y manejo de desencadenantes estacionales y ambientales."
+      },
+      "anxiety": {
+        "t": "Ansiedad",
+        "d": "Evaluación y apoyo coordinado para trastornos de ansiedad."
+      },
+      "arthritis": {
+        "t": "Artritis",
+        "d": "Evaluación de inflamación articular y manejo de síntomas."
+      },
+      "asthma": {
+        "t": "Asma",
+        "d": "Planes respiratorios y revisión de inhaladores."
+      },
+      "bph": {
+        "t": "Hiperplasia Prostática Benigna",
+        "d": "Monitoreo prostático y orientación terapéutica."
+      },
+      "bronchitis": {
+        "t": "Bronquitis Crónica",
+        "d": "Programas a largo plazo para tos y vías respiratorias."
+      },
+      "chf": {
+        "t": "Insuficiencia Cardíaca",
+        "d": "Monitoreo de líquidos, medicación y estilo de vida."
+      },
+      "cad": {
+        "t": "Enfermedad Coronaria",
+        "d": "Revisión de riesgo y prevención cardíaca."
+      },
+      "depression": {
+        "t": "Depresión",
+        "d": "Cribado del ánimo y derivación compasiva."
+      },
+      "emphysema": {
+        "t": "Enfisema",
+        "d": "Apoyo pulmonar y planificación respiratoria."
+      },
+      "ed": {
+        "t": "Disfunción Eréctil",
+        "d": "Evaluación discreta y opciones a medida."
+      },
+      "gerd": {
+        "t": "Reflujo Gastroesofágico",
+        "d": "Control del reflujo y orientación dietética."
+      },
+      "htn": {
+        "t": "Hipertensión",
+        "d": "Monitoreo de presión y ajuste de medicación."
+      },
+      "chol": {
+        "t": "Colesterol Alto",
+        "d": "Cribado y manejo del riesgo cardiovascular."
+      },
+      "diarrhea": {
+        "t": "Diarrea Infecciosa",
+        "d": "Evaluación rápida y tratamiento centrado en hidratación."
+      },
+      "joint": {
+        "t": "Articulaciones y Huesos",
+        "d": "Diagnóstico y plan de recuperación musculoesquelético."
+      },
+      "pharyngitis": {
+        "t": "Faringitis",
+        "d": "Evaluación de dolor de garganta y terapia dirigida."
+      },
+      "sinusitis": {
+        "t": "Sinusitis",
+        "d": "Diagnóstico de infecciones de senos y alivio."
+      },
+      "skin": {
+        "t": "Trastornos de la Piel",
+        "d": "Quejas cutáneas evaluadas y manejadas internamente."
+      },
+      "ulcers": {
+        "t": "Úlceras Gástricas",
+        "d": "Evaluación del dolor y protocolos de tratamiento."
+      },
+      "uti": {
+        "t": "Vías Urinarias",
+        "d": "Diagnóstico, tratamiento y prevención de ITU."
+      }
+    }
+  },
+  "gynecology": {
+    "eyebrow": "Ginecología",
+    "title": "Salud femenina, con calma.",
+    "intro": "En Cedar Clinic nuestro equipo de ginecología ofrece los servicios que las mujeres realmente necesitan: ECG fetal, consultas, DIU y ecografías.",
+    "listEyebrow": "Áreas de atención",
+    "listTitle": "Servicios de ginecología.",
+    "listIntro": "El ECG fetal de Cedar Clinic sigue el ritmo del bebé con tecnología avanzada, revisado por nuestro equipo en Kuwait.",
+    "items": {
+      "ecg": {
+        "t": "ECG Fetal",
+        "d": "Monitoreo cardíaco fetal para tranquilidad y detección temprana."
+      },
+      "consult": {
+        "t": "Consulta Ginecológica",
+        "d": "Una conversación clara sobre síntomas y próximos pasos."
+      },
+      "iud": {
+        "t": "Dispositivo Intrauterino",
+        "d": "Anticoncepción de larga duración colocada por especialista."
+      },
+      "putIud": {
+        "t": "Colocación de DIU",
+        "d": "Inserción segura con asesoría sobre qué esperar."
+      },
+      "removeIud": {
+        "t": "Retiro de DIU",
+        "d": "Retiro rápido y cómodo cuando desees."
+      },
+      "sonar": {
+        "t": "Ecografía",
+        "d": "Imagen por ultrasonido para diagnóstico y seguimiento."
+      }
+    }
+  },
+  "cardiology": {
+    "eyebrow": "Cardiología",
+    "title": "La salud de tu corazón, bajo estrecha vigilancia.",
+    "intro": "El servicio de cardiología de Cedar Clinic cubre las pruebas que importan: consultas, electrocardiograma, ecocardiografía y monitorización Holter. Resultados explicados con claridad y un plan que puedes seguir.",
+    "listEyebrow": "Áreas de atención",
+    "listTitle": "Servicios de cardiología, al detalle.",
+    "listIntro": "Desde la primera valoración de un dolor en el pecho o palpitaciones hasta el seguimiento de la tensión arterial, el colesterol o una cardiopatía conocida, nuestro equipo de cardiología en Salmiya utiliza las mismas pruebas en las que confían los cardiólogos —electrocardiograma, ecocardiografía 2D/4D y de esfuerzo, y Holter— y le explica qué significa cada resultado antes de decidir el siguiente paso.",
+    "items": {
+      "consult": {
+        "t": "Consulta de cardiología",
+        "d": "Revisión completa de síntomas, historial médico y factores de riesgo."
+      },
+      "ecg": {
+        "t": "Electrocardiograma (ECG)",
+        "d": "Registro rápido del ritmo y la actividad eléctrica del corazón."
+      },
+      "echo": {
+        "t": "Ecocardiografía 2D/4D",
+        "d": "Imagen detallada de las válvulas, las cavidades y la fuerza de bombeo del corazón."
+      },
+      "stress": {
+        "t": "Ecocardiografía de esfuerzo",
+        "d": "Imagen del corazón antes y después del ejercicio para revisar el flujo sanguíneo."
+      },
+      "holter": {
+        "t": "Monitorización Holter",
+        "d": "Registro del ritmo durante 24 horas en caso de palpitaciones o mareos."
+      },
+      "risk": {
+        "t": "Revisión del riesgo cardiovascular",
+        "d": "Tensión arterial, colesterol y glucosa en sangre evaluados juntos."
+      }
+    }
+  },
+  "doctors": {
+    "eyebrow": "Nuestros Médicos",
+    "title": "Especialistas senior. Acceso directo.",
+    "intro": "Los especialistas de Cedar Clinic cubren odontología, dermatología, ginecología y medicina interna, con tecnología moderna y planes adaptados.",
+    "specialistsHeading": "Nuestros especialistas",
+    "specialties": {
+      "dentistry": "Odontología",
+      "dermatology": "Dermatología y Estética",
+      "gynecology": "Ginecología",
+      "internal": "Medicina Interna",
+      "cardiology": "Cardiología"
+    },
+    "names": {
+      "walid": "Dr. Walid Abdulbaki",
+      "tarek": "Dr. Tarek Al Rasheedi",
+      "monaAlkandari": "Dra. Mona Alkandari",
+      "anas": "Dr. Anas Mustafa Abdo",
+      "bouhadiba": "Dr. Mohamed Bouhadiba",
+      "dalia": "Dra. Dalia Atef Kamel"
+    },
+    "bios": {
+      "walid": "Especialista en ortodoncia y estética. Máster en ortodoncia por una universidad francesa. Más de 15 años de experiencia.",
+      "monaHashem": "Especialista en dermatología y estética. Máster en dermatología. Más de 15 años de experiencia.",
+      "nada": "Especialista en obstetricia y ginecología por una universidad de Bruselas. Más de 25 años de experiencia.",
+      "tarek": "Estudios de posgrado en diabetes por una universidad escocesa. Más de 30 años de experiencia.",
+      "monaAlkandari": "Dentista general con amplia experiencia, 24 años de práctica.",
+      "hussein": "Ortodoncista y especialista dental con 15 años de experiencia.",
+      "anas": "Dentista experimentado especializado en odontología restauradora y estética, comprometido con una atención suave y centrada en el paciente.",
+      "bouhadiba": "Consultor en Obstetricia y Ginecología. Su experiencia técnica abarca embarazos de alto riesgo, ecografía 3D y Doppler, partos naturales e instrumentales, cesáreas, cirugía laparoscópica e histeroscópica y tratamiento de la infertilidad masculina y femenina, incluida la fecundación in vitro.",
+      "dalia": "Especialista en cardiología con un máster en Cardiología por la Universidad de Assiut, Egipto, y una formación avanzada en ecocardiografía en Grecia certificada por la EACVI. Experta en urgencias cardíacas, insuficiencia cardíaca, arritmias, ecocardiografía 2D/4D y de esfuerzo, y monitorización Holter."
+    }
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "title": "Visítanos o escríbenos.",
+    "intro": "Respondemos los mensajes el mismo día laboral. Para urgencias, llama por teléfono.",
+    "addressLine1": "Salmiya 20002",
+    "country": "Kuwait",
+    "hours": "Dom – Jue, 9:00 – 21:00\nSáb, 10:00 – 18:00",
+    "mapTitle": "Mapa de Cedar Clinic",
+    "mapCaption": "Cedar Clinic, Salmiya, Kuwait",
+    "directions": "Cómo llegar →",
+    "formTitle": "Envía un mensaje",
+    "formSubtitle": "Te responderemos dentro del día laboral.",
+    "sentTitle": "Gracias, hemos recibido tu mensaje.",
+    "sentBody": "Un miembro del equipo responderá pronto. Para urgencias, llama al +965 9948 1111.",
+    "name": "Nombre",
+    "phone": "Teléfono",
+    "email": "Correo",
+    "service": "Servicio",
+    "message": "Mensaje",
+    "send": "Enviar",
+    "serviceOptions": {
+      "dental": "Odontología",
+      "dermatology": "Dermatología",
+      "internal": "Medicina Interna",
+      "gynecology": "Ginecología",
+      "other": "Otro"
+    }
+  },
+  "book": {
+    "sidebarTitle": "Reserva tu visita",
+    "step1Label": "Servicio",
+    "step2Label": "Fecha y Hora",
+    "step3Label": "Tus Datos",
+    "back": "Atrás",
+    "continue": "Continuar",
+    "confirm": "Confirmar Reserva",
+    "booking": "Reservando...",
+    "step1Title": "Elige un servicio",
+    "step1Subtitle": "Selecciona el servicio que necesitas.",
+    "serviceLabel": "Servicio:",
+    "selectService": "Selecciona un servicio",
+    "categoryHeader": "Categoría",
+    "serviceHeader": "Servicio",
+    "step2Title": "Elige fecha y hora",
+    "step2Subtitle": "Selecciona cualquier horario disponible.",
+    "availableTimes": "Horarios disponibles",
+    "selectDateFirst": "Selecciona una fecha primero.",
+    "noHours": "No hay horario ese día.",
+    "step3Title": "Tu información",
+    "step3Subtitle": "Enviaremos la confirmación a tu correo.",
+    "fullName": "Nombre completo",
+    "phoneNumber": "Número de teléfono",
+    "phonePlaceholder": "99123456",
+    "submitting": "Enviando...",
+    "duplicateError": "Ese horario acaba de reservarse. Elige otro.",
+    "confirmedTitle": "Cita confirmada",
+    "confirmedBody": "Se envió una confirmación a {{email}}.",
+    "summary": {
+      "service": "Servicio",
+      "price": "Precio",
+      "date": "Fecha",
+      "time": "Hora",
+      "name": "Nombre"
+    }
+  },
+  "blog": {
+    "eyebrow": "Perspectivas",
+    "title": "Notas de la clínica.",
+    "intro": "Lecturas cortas sobre cuidado dental, piel y bienestar por el equipo en Salmiya.",
+    "readArticle": "Leer artículo",
+    "categories": {
+      "dental": "Odontología",
+      "dermatology": "Dermatología",
+      "gynecology": "Ginecología",
+      "internal": "Medicina interna"
+    },
+    "posts": {
+      "whyDental": {
+        "title": "Por qué el cuidado dental regular es fundamental para nuestra salud",
+        "excerpt": "Saltarse una limpieza cuesta más que tiempo. Cómo las visitas protegen tu corazón y tu confianza."
+      },
+      "rootCanal": {
+        "title": "Señales de que podrías necesitar una endodoncia (y qué esperar)",
+        "excerpt": "¿Dolor de muela, sensibilidad persistente o encías inflamadas? Descubre cuándo se necesita una endodoncia y qué se siente el tratamiento moderno."
+      },
+      "acneScars": {
+        "title": "Cicatrices del acné: opciones de tratamiento que realmente funcionan",
+        "excerpt": "Las cicatrices del acné tienen tratamiento. Aquí tienes los tipos de cicatriz, los tratamientos que realmente funcionan y cuándo acudir al dermatólogo."
+      },
+      "pcos": {
+        "title": "Entender el SOP: síntomas, diagnóstico y opciones de tratamiento",
+        "excerpt": "El SOP es una de las alteraciones hormonales más frecuentes en mujeres y una de las peor diagnosticadas. Así se reconoce, se diagnostica y se trata."
+      },
+      "cholesterol": {
+        "title": "Colesterol alto: qué significan realmente tus cifras",
+        "excerpt": "El colesterol alto no da síntomas hasta que se convierte en un problema. Esto es lo que significan el LDL, el HDL y los triglicéridos, y cómo se tratan."
+      },
+      "cosmetic": {
+        "title": "¿Cuánto dura tu tratamiento dental estético?",
+        "excerpt": "Carillas, Invisalign, blanqueamiento: duración real y cómo prolongar resultados."
+      },
+      "implants": {
+        "title": "Implantes dentales: guía completa para reemplazar dientes perdidos",
+        "excerpt": "¿Le falta un diente? Los implantes son lo más parecido a un diente natural. Esta es su guía completa sobre cómo funcionan, qué esperar y cómo cuidarlos."
+      },
+      "cleaning": {
+        "title": "9 consejos para una limpieza dental exitosa",
+        "excerpt": "Pequeños pasos hacen la cita más cómoda y efectiva."
+      },
+      "filler": {
+        "title": "¿Qué es el tratamiento con relleno? Todo lo que debes saber",
+        "excerpt": "Ácido hialurónico, duración, costos y cómo evitar un look exagerado."
+      },
+      "laser": {
+        "title": "9 beneficios de la depilación láser",
+        "excerpt": "Menos vello encarnado, piel más suave y tiempo real ahorrado."
+      },
+      "bouhadiba": {
+        "title": "Conozca al Dr. Mohamed Bouhadiba: Consultor en Obstetricia y Ginecología en Cedar Clinic",
+        "excerpt": "Del embarazo y el parto a la cirugía ginecológica avanzada y la FIV, el Dr. Mohamed Bouhadiba ofrece una atención integral de la salud femenina en Cedar Clinic, Salmiya."
+      },
+      "whitening": {
+        "title": "Blanqueamiento dental: profesional o en casa, qué funciona de verdad",
+        "excerpt": "¿Sueña con una sonrisa más luminosa? Comparamos el blanqueamiento profesional con los kits caseros, qué funciona de verdad y cómo hacer que el resultado dure más."
+      }
+    }
+  },
+  "comingSoon": "Próximamente",
+  "beforeAfter": {
+    "before": "Antes",
+    "after": "Después"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "body": "La página que buscas no existe o fue movida.",
+    "goHome": "Ir al inicio"
+  },
+  "error": {
+    "title": "Esta página no cargó",
+    "body": "Algo salió mal. Puedes reintentar o volver al inicio.",
+    "tryAgain": "Reintentar",
+    "goHome": "Ir al inicio"
+  },
+  "servicePage": {
+    "badge": "Sonrisa Saludable, Tú Feliz",
+    "bookNow": "Reservar Cita Ahora",
+    "contactUs": "Llamar / Contáctanos",
+    "bookConsultation": "Reservar Consulta",
+    "startingFrom": "Desde",
+    "step1Title": "01. Dentistas con Experiencia",
+    "step1Desc": "Especialistas certificados en Salmiya, Kuwait",
+    "step2Title": "02. Tecnología Avanzada",
+    "step2Desc": "Estándares internacionales de higiene y seguridad",
+    "step3Title": "03. Atención Accesible",
+    "step3Desc": "Planes de tratamiento claros y precios transparentes",
+    "ourServices": "Nuestros Servicios",
+    "comprehensiveSolutions": "Soluciones Integrales en {{name}}",
+    "solutionsSubtitle": "Desde revisiones de rutina hasta tratamientos avanzados, te cubrimos.",
+    "aboutLabel": "Sobre Cedar Clinic",
+    "aboutHeading": "Tu Proveedor de Confianza en {{name}} en Salmiya, Kuwait",
+    "whoIsFor": "¿Para quién es {{name}}?",
+    "realResults": "Resultados Reales",
+    "beforeAfter": "Antes y Después de {{name}}",
+    "before": "Antes",
+    "after": "Después",
+    "processLabel": "Nuestro Proceso",
+    "processHeading": "Pasos Simples para una Sonrisa Saludable",
+    "processSubtitle": "Empezar es fácil. Solo sigue estos simples pasos:",
+    "p1Title": "Reservar Cita",
+    "p1Desc": "Programa tu visita cuando te sea más cómodo.",
+    "p2Title": "Consulta",
+    "p2Desc": "Recibe asesoramiento experto y un plan personalizado.",
+    "p3Title": "Tratamiento y Cuidado",
+    "p3Desc": "Recibe la mejor atención y seguimiento.",
+    "reviewsLabel": "Historias de Pacientes",
+    "reviewsHeading": "Lo Que Dicen Nuestros Pacientes",
+    "googleRating": "Calificación en Google",
+    "faqHeading": "Preguntas Frecuentes",
+    "ctaHeading": "¿Listo para reservar tu cita de {{name}}?",
+    "ctaSubtitle": "Da el primer paso hacia una sonrisa más saludable. ¡Contáctanos hoy!",
+    "otherServices": "Otros Servicios Dentales en Kuwait"
+  }
+}

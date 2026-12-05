@@ -1,0 +1,9 @@
+- [x] Restore English default and remember explicitly chosen languages; verify fresh visits and RTL switching.
+- [x] Strengthen the shared hamburger icon without changing other header styling.
+- [x] Replace the phone language icon with Saudi/UK SVG flags; verify mobile controls and unchanged contact links.
+- [x] Replace the phone menu selector with a floating language icon; preserve larger-screen controls and verify switching.
+- [x] Make mobile language choices reachable and verify desktop/Arabic.
+- [x] Add translated Cardiology booking services and Dr. Dalia from existing clinic content.
+- [x] Verify real database-backed Cardiology selection and Dr. Dalia assignment in all four languages.
+- [ ] Enable Cardiology appointment times: blocked on Dr. Dalia's confirmed working days and hours; no schedule or prices invented.
+- [x] Replace the site logo with the new gold-tooth lockup and derive the browser tab icon from it.

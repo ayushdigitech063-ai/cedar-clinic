@@ -1,0 +1,26 @@
+# Cedar Clinic
+
+> A calm, modern medical clinic in Salmiya, Kuwait, offering dentistry, dermatology, internal medicine, and gynecology under one roof.
+
+Cedar Clinic is a multi-specialty medical clinic in Salmiya, Kuwait. Senior specialists provide dental, dermatology, internal medicine, and gynecology care. Patients can book appointments online, read specialist bios, and browse articles about common treatments.
+
+## Pages
+
+- [Home](/): Overview of specialties, doctors, and how to visit.
+- [Dental](/dental): Implants, veneers, whitening, orthodontics, general dentistry.
+- [Dermatology](/dermatology): Aesthetic and medical dermatology, botox, fillers, laser.
+- [Internal Medicine](/internal-medicine): Adult care, diabetes management, wellness reviews.
+- [Gynecology](/gynecology): Women's health across every stage.
+- [Doctors](/doctors): Senior specialists at Cedar Clinic.
+- [Booking](/book): Book an appointment in three steps.
+- [Contact](/contact): Address, phone, email, and map.
+- [Blog](/blog): Articles on treatments and care.
+
+## Blog
+
+- [7 things to know about a tooth implant](/7-things-to-know-about-tooth-implant-kuwait): What to expect from implant treatment.
+- [Cosmetic dentistry treatments in Kuwait](/cosmetic-dentistry-kuwait-treatment): Options for a better smile.
+- [Everything about filler treatment](/everything-about-filler-treatment): How dermal fillers work.
+- [Top 9 benefits of laser hair removal](/top-9-benefits-of-laser-hair-removal): Why patients choose laser.
+- [Top 9 tips for teeth cleaning](/top-9-tips-teeth-cleaning-kuwait): Daily habits that protect your teeth.
+- [Why dental care is crucial](/why-dental-care-is-crucial): The link between oral and overall health.
