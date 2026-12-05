@@ -105,6 +105,43 @@ function parseContent(raw: string | null, lang: string): ServiceContentSections 
   return { intro: "", about: raw.trim(), treatments: [], whoIsFor: [], reviews: [], faqs: [], seoContent: "" };
 }
 
+function renderRichParagraph(text: string, idx: number) {
+  const trimmed = text.trim();
+  if (trimmed.startsWith("## ")) {
+    return (
+      <h2 key={idx} className="font-display text-xl md:text-2xl font-bold text-primary pt-3">
+        {trimmed.slice(3)}
+      </h2>
+    );
+  }
+  const isStandaloneHeading =
+    trimmed.length > 0 &&
+    trimmed.length <= 85 &&
+    !trimmed.includes("\n") &&
+    !/[.,!;]$/.test(trimmed);
+  if (isStandaloneHeading) {
+    return (
+      <h2 key={idx} className="font-display text-xl md:text-2xl font-bold text-primary pt-3">
+        {trimmed.replace(/\*\*/g, "")}
+      </h2>
+    );
+  }
+  const parts = trimmed.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  return (
+    <p key={idx}>
+      {parts.map((part, i) => {
+        if (part.startsWith("**") && part.endsWith("**")) {
+          return <strong key={i} className="font-bold text-slate-900">{part.slice(2, -2)}</strong>;
+        }
+        if (part.startsWith("*") && part.endsWith("*")) {
+          return <em key={i}>{part.slice(1, -1)}</em>;
+        }
+        return part;
+      })}
+    </p>
+  );
+}
+
 function ServiceDetailPage() {
   const { slug } = Route.useParams();
   const { t, i18n } = useTranslation();
@@ -260,10 +297,8 @@ function ServiceDetailPage() {
               {t("servicePage.aboutHeading", { name: service.name })}
             </h2>
             {aboutParagraphs.length > 0 ? (
-              <div className="space-y-3 text-sm md:text-base text-slate-600 leading-relaxed whitespace-pre-line">
-                {aboutParagraphs.map((p, idx) => (
-                  <p key={idx}>{p}</p>
-                ))}
+              <div className="space-y-3 text-sm md:text-base text-slate-600 leading-relaxed text-left">
+                {aboutParagraphs.map((p, idx) => renderRichParagraph(p, idx))}
               </div>
             ) : (
               <p className="text-sm md:text-base text-slate-600 leading-relaxed">
@@ -294,7 +329,7 @@ function ServiceDetailPage() {
             </p>
           </div>
           <div className="mt-10 grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {sections.treatments.map((item, idx) => (
+            {sections.treatments.slice(0, 9).map((item, idx) => (
               <div
                 key={idx}
                 className="rounded-xl border bg-white p-5 text-center shadow-sm hover:shadow-md transition-shadow space-y-2"
@@ -343,10 +378,8 @@ function ServiceDetailPage() {
             <h2 className="font-display text-2xl font-bold text-primary">
               {heading}
             </h2>
-            <div className="space-y-3 text-sm md:text-base text-slate-600 leading-relaxed whitespace-pre-line">
-              {seoParagraphs.map((p, idx) => (
-                <p key={idx}>{p}</p>
-              ))}
+            <div className="space-y-3 text-sm md:text-base text-slate-600 leading-relaxed text-left">
+              {seoParagraphs.map((p, idx) => renderRichParagraph(p, idx))}
             </div>
           </div>
         </section>

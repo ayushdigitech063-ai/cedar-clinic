@@ -476,10 +476,17 @@ function ServicesAdmin() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">About / Overview (Main content)</label>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="block text-xs font-medium text-slate-600">About / Overview (Main content)</label>
+                  <div className="flex gap-1">
+                    <button type="button" onClick={() => setSections({ ...sections, about: `${sections.about} **bold text**`.trim() })} className="rounded border px-2 py-0.5 text-xs font-bold hover:bg-slate-100">B</button>
+                    <button type="button" onClick={() => setSections({ ...sections, about: `${sections.about} *italic text*`.trim() })} className="rounded border px-2 py-0.5 text-xs italic hover:bg-slate-100">I</button>
+                    <button type="button" onClick={() => setSections({ ...sections, about: `${sections.about}\n\n## Heading`.trim() })} className="rounded border px-2 py-0.5 text-xs font-semibold hover:bg-slate-100">H2</button>
+                  </div>
+                </div>
                 <textarea
                   rows={4}
-                  placeholder="Write detailed overview paragraphs..."
+                  placeholder="Write detailed overview paragraphs... (Use **bold**, *italic*, ## Heading)"
                   value={sections.about}
                   onChange={(e) => setSections({ ...sections, about: e.target.value })}
                   className="w-full rounded border px-3 py-2 text-sm"
@@ -594,10 +601,17 @@ function ServicesAdmin() {
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">SEO Content (Bottom detailed SEO section)</label>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="block text-xs font-medium text-slate-600">SEO Content (Bottom detailed SEO section)</label>
+                  <div className="flex gap-1">
+                    <button type="button" onClick={() => setSections({ ...sections, seoContent: `${sections.seoContent} **bold text**`.trim() })} className="rounded border px-2 py-0.5 text-xs font-bold hover:bg-slate-100">B</button>
+                    <button type="button" onClick={() => setSections({ ...sections, seoContent: `${sections.seoContent} *italic text*`.trim() })} className="rounded border px-2 py-0.5 text-xs italic hover:bg-slate-100">I</button>
+                    <button type="button" onClick={() => setSections({ ...sections, seoContent: `${sections.seoContent}\n\n## Heading`.trim() })} className="rounded border px-2 py-0.5 text-xs font-semibold hover:bg-slate-100">H2</button>
+                  </div>
+                </div>
                 <textarea
                   rows={4}
-                  placeholder="Write detailed SEO content for Google ranking..."
+                  placeholder="Write detailed SEO content for Google ranking... (Use **bold**, *italic*, ## Heading)"
                   value={sections.seoContent}
                   onChange={(e) => setSections({ ...sections, seoContent: e.target.value })}
                   className="w-full rounded border px-3 py-2 text-sm"
