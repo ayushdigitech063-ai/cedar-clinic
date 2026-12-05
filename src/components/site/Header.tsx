@@ -356,20 +356,36 @@ export function Header() {
                         const color = serviceColors[s.to];
                         const isActive = !!color && pathname === s.to;
                         return (
-                          <Link
-                            key={s.to}
-                            to={s.to}
-                            onClick={() => setOpen(false)}
-                            className={cn(
-                              "py-2 px-2 rounded-md transition-colors",
-                              color?.hover,
-                              isActive
-                                ? color?.active
-                                : "text-muted-foreground hover:text-foreground",
+                          <div key={s.to} className="flex flex-col">
+                            <Link
+                              to={s.to}
+                              onClick={() => setOpen(false)}
+                              className={cn(
+                                "py-2 px-2 rounded-md transition-colors",
+                                color?.hover,
+                                isActive
+                                  ? color?.active
+                                  : "text-muted-foreground hover:text-foreground",
+                              )}
+                            >
+                              {s.label}
+                            </Link>
+                            {s.to === "/dental" && dentalSubs.length > 0 && (
+                              <div className="flex flex-col gap-1 pl-4 ml-2 border-l border-border/60 my-1">
+                                {dentalSubs.map((sub) => (
+                                  <Link
+                                    key={sub.id}
+                                    to="/$slug"
+                                    params={{ slug: sub.slug }}
+                                    onClick={() => setOpen(false)}
+                                    className="py-1.5 px-2 text-sm text-muted-foreground hover:text-foreground rounded-md"
+                                  >
+                                    {sub.name}
+                                  </Link>
+                                ))}
+                              </div>
                             )}
-                          >
-                            {s.label}
-                          </Link>
+                          </div>
                         );
                       })}
                     </div>
