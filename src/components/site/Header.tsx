@@ -64,7 +64,17 @@ const serviceColors: Record<string, { active: string; hover: string }> = {
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const closeTimer = useState<{ current: ReturnType<typeof setTimeout> | null }>({ current: null })[0];
+
+  const openServices = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setServicesOpen(true);
+  };
+  const closeServices = () => {
+    closeTimer.current = setTimeout(() => setServicesOpen(false), 150);
+  };
   const [dentalSubs, setDentalSubs] = useState<{ id: string; name: string; slug: string }[]>([]);
 
   useEffect(() => {
@@ -188,7 +198,11 @@ export function Header() {
         </Link>
 
         <nav className="hidden lg:flex items-center justify-center gap-12 xl:gap-14 text-sm">
-          <DropdownMenu>
+          <div
+            onMouseEnter={openServices}
+            onMouseLeave={closeServices}
+          >
+          <DropdownMenu open={servicesOpen} onOpenChange={setServicesOpen} modal={false}>
             <DropdownMenuTrigger asChild>
               <button
                 className={cn(
@@ -200,7 +214,12 @@ export function Header() {
                 <ChevronDown className="h-4 w-4" />
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-56">
+            <DropdownMenuContent
+              align="start"
+              className="w-56"
+              onMouseEnter={openServices}
+              onMouseLeave={closeServices}
+            >
               <DropdownMenuGroup>
                 {services.map((s) => {
                   if ("comingSoon" in s) {
@@ -248,6 +267,7 @@ export function Header() {
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
+          </div>
 
           {mainNav.map((n) => (
             <Link

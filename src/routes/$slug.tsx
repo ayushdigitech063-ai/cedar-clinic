@@ -180,7 +180,7 @@ function ServiceDetailPage() {
     .filter(Boolean);
 
   return (
-    <div className="bg-white text-slate-900">
+    <div className="bg-white text-slate-900 overflow-x-hidden">
       {/* 1. Centered Hero Section with Background Image */}
       <section
         className="relative overflow-hidden bg-primary text-white py-20 md:py-28 px-4"
@@ -234,68 +234,7 @@ function ServiceDetailPage() {
         </div>
       </section>
 
-      {/* 2. Why Choose Us (Steps Strip) */}
-      <section className="border-b bg-slate-50/80 py-10 px-4">
-        <div className="max-w-6xl mx-auto grid sm:grid-cols-3 gap-6">
-          <div className="flex items-start gap-3.5 rounded-xl bg-white p-4 border shadow-sm">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <Stethoscope className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="font-semibold text-sm text-primary">{t("servicePage.step1Title")}</p>
-              <p className="text-xs text-slate-500 mt-0.5">{t("servicePage.step1Desc")}</p>
-            </div>
-          </div>
-          <div className="flex items-start gap-3.5 rounded-xl bg-white p-4 border shadow-sm">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="font-semibold text-sm text-primary">{t("servicePage.step2Title")}</p>
-              <p className="text-xs text-slate-500 mt-0.5">{t("servicePage.step2Desc")}</p>
-            </div>
-          </div>
-          <div className="flex items-start gap-3.5 rounded-xl bg-white p-4 border shadow-sm">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <Heart className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="font-semibold text-sm text-primary">{t("servicePage.step3Title")}</p>
-              <p className="text-xs text-slate-500 mt-0.5">{t("servicePage.step3Desc")}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Treatments / Services Grid */}
-      {sections.treatments.length > 0 && (
-        <section className="max-w-6xl mx-auto py-14 px-4">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary/70">{t("servicePage.ourServices")}</p>
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-primary">
-              {t("servicePage.comprehensiveSolutions", { name: service.name })}
-            </h2>
-            <p className="text-sm text-slate-500">
-              {t("servicePage.solutionsSubtitle")}
-            </p>
-          </div>
-          <div className="mt-10 grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {sections.treatments.map((item, idx) => (
-              <div
-                key={idx}
-                className="rounded-xl border bg-white p-5 text-center shadow-sm hover:shadow-md transition-shadow space-y-2"
-              >
-                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <CheckCircle2 className="h-5 w-5" />
-                </div>
-                <h3 className="font-semibold text-sm text-primary">{item}</h3>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* 3. About Cedar Clinic (Left Image + Right Content) */}
+      {/* 2. About Cedar Clinic (Left Image + Right Content) */}
       <section className="max-w-6xl mx-auto py-12 px-4">
         <div className="rounded-2xl bg-slate-50 border p-6 md:p-10 grid lg:grid-cols-2 gap-8 items-center">
           {/* Left Side Image */}
@@ -317,7 +256,6 @@ function ServiceDetailPage() {
 
           {/* Right Side Content */}
           <div className="space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary/70">{t("servicePage.aboutLabel")}</p>
             <h2 className="font-display text-2xl md:text-3xl font-bold text-primary">
               {t("servicePage.aboutHeading", { name: service.name })}
             </h2>
@@ -343,8 +281,36 @@ function ServiceDetailPage() {
         </div>
       </section>
 
-      {/* 4. 3-Step Treatment Process */}
-      <section className="max-w-6xl mx-auto py-14 px-4">
+      {/* 3. Our Services (Treatments Grid) */}
+      {sections.treatments.length > 0 && (
+        <section className="max-w-6xl mx-auto py-12 px-4">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary/70">{t("servicePage.ourServices")}</p>
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-primary">
+              {t("servicePage.comprehensiveSolutions", { name: service.name })}
+            </h2>
+            <p className="text-sm text-slate-500">
+              {t("servicePage.solutionsSubtitle")}
+            </p>
+          </div>
+          <div className="mt-10 grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {sections.treatments.map((item, idx) => (
+              <div
+                key={idx}
+                className="rounded-xl border bg-white p-5 text-center shadow-sm hover:shadow-md transition-shadow space-y-2"
+              >
+                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <CheckCircle2 className="h-5 w-5" />
+                </div>
+                <h3 className="font-semibold text-sm text-primary">{item}</h3>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 4. Steps (3-Step Treatment Process) */}
+      <section className="max-w-6xl mx-auto py-12 px-4">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <p className="text-xs font-semibold uppercase tracking-widest text-primary/70">{t("servicePage.processLabel")}</p>
           <h2 className="font-display text-2xl md:text-3xl font-bold text-primary">
@@ -369,6 +335,22 @@ function ServiceDetailPage() {
           ))}
         </div>
       </section>
+
+      {/* 5. Content (SEO Content Section) */}
+      {seoParagraphs.length > 0 && (
+        <section className="border-t border-b bg-slate-50/50 py-14 px-4">
+          <div className="max-w-5xl mx-auto space-y-4">
+            <h2 className="font-display text-2xl font-bold text-primary">
+              {heading}
+            </h2>
+            <div className="space-y-3 text-sm md:text-base text-slate-600 leading-relaxed whitespace-pre-line">
+              {seoParagraphs.map((p, idx) => (
+                <p key={idx}>{p}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Who Is This Treatment For? */}
       {sections.whoIsFor.length > 0 && (
@@ -522,22 +504,6 @@ function ServiceDetailPage() {
           </div>
         </div>
       </section>
-
-      {/* 7. Bottom SEO Content Section */}
-      {seoParagraphs.length > 0 && (
-        <section className="border-t bg-slate-50/50 py-14 px-4">
-          <div className="max-w-5xl mx-auto space-y-4">
-            <h2 className="font-display text-2xl font-bold text-primary">
-              {heading}
-            </h2>
-            <div className="space-y-3 text-sm md:text-base text-slate-600 leading-relaxed whitespace-pre-line">
-              {seoParagraphs.map((p, idx) => (
-                <p key={idx}>{p}</p>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* 8. Related Subcategories Section */}
       {relatedSubs.length > 0 && (
