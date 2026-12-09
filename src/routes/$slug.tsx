@@ -34,6 +34,7 @@ type ServiceDetail = {
 };
 
 type ServiceContentSections = {
+  menuName?: string;
   seoTitle?: string;
   heroImage?: string;
   aboutImage?: string;
@@ -84,6 +85,7 @@ function parseContent(raw: string | null, lang: string): ServiceContentSections 
           })
           .filter((f) => f.q && f.a);
         return {
+          menuName: String(src.menuName ?? "").trim(),
           seoTitle: String(src.seoTitle ?? "").trim(),
           heroImage: String(src.heroImage ?? "").trim(),
           aboutImage: String(src.aboutImage ?? "").trim(),
@@ -206,7 +208,8 @@ function ServiceDetailPage() {
   }
 
   const sections = parseContent(service.content, i18n.language);
-  const heading = sections.seoTitle || service.seo_title || service.name;
+  const displayName = sections.menuName || service.name;
+  const heading = sections.seoTitle || service.seo_title || displayName;
   const aboutParagraphs = sections.about
     .split(/\n\s*\n/)
     .map((p) => p.trim())
