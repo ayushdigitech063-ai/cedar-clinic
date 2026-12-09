@@ -31,6 +31,7 @@ import { Route as TeethWhiteningProfessionalVsAtHomeSalmiyaRouteImport } from '.
 import { Route as UnderstandingHighCholesterolWhatYourNumbersMeanRouteImport } from './routes/understanding-high-cholesterol-what-your-numbers-mean'
 import { Route as UnderstandingPcosSymptomsDiagnosisTreatmentRouteImport } from './routes/understanding-pcos-symptoms-diagnosis-treatment'
 import { Route as WhyDentalCareIsCrucialRouteImport } from './routes/why-dental-care-is-crucial'
+import { Route as ServicesDentalSlugRouteImport } from './routes/services/dental/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -149,6 +150,11 @@ const WhyDentalCareIsCrucialRoute = WhyDentalCareIsCrucialRouteImport.update({
   path: '/why-dental-care-is-crucial',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesDentalSlugRoute = ServicesDentalSlugRouteImport.update({
+  id: '/services/dental/$slug',
+  path: '/services/dental/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -173,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/understanding-high-cholesterol-what-your-numbers-mean': typeof UnderstandingHighCholesterolWhatYourNumbersMeanRoute
   '/understanding-pcos-symptoms-diagnosis-treatment': typeof UnderstandingPcosSymptomsDiagnosisTreatmentRoute
   '/why-dental-care-is-crucial': typeof WhyDentalCareIsCrucialRoute
+  '/services/dental/$slug': typeof ServicesDentalSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -197,6 +204,7 @@ export interface FileRoutesByTo {
   '/understanding-high-cholesterol-what-your-numbers-mean': typeof UnderstandingHighCholesterolWhatYourNumbersMeanRoute
   '/understanding-pcos-symptoms-diagnosis-treatment': typeof UnderstandingPcosSymptomsDiagnosisTreatmentRoute
   '/why-dental-care-is-crucial': typeof WhyDentalCareIsCrucialRoute
+  '/services/dental/$slug': typeof ServicesDentalSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -222,6 +230,7 @@ export interface FileRoutesById {
   '/understanding-high-cholesterol-what-your-numbers-mean': typeof UnderstandingHighCholesterolWhatYourNumbersMeanRoute
   '/understanding-pcos-symptoms-diagnosis-treatment': typeof UnderstandingPcosSymptomsDiagnosisTreatmentRoute
   '/why-dental-care-is-crucial': typeof WhyDentalCareIsCrucialRoute
+  '/services/dental/$slug': typeof ServicesDentalSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -248,6 +257,7 @@ export interface FileRouteTypes {
     | '/understanding-high-cholesterol-what-your-numbers-mean'
     | '/understanding-pcos-symptoms-diagnosis-treatment'
     | '/why-dental-care-is-crucial'
+    | '/services/dental/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -272,6 +282,7 @@ export interface FileRouteTypes {
     | '/understanding-high-cholesterol-what-your-numbers-mean'
     | '/understanding-pcos-symptoms-diagnosis-treatment'
     | '/why-dental-care-is-crucial'
+    | '/services/dental/$slug'
   id:
     | '__root__'
     | '/'
@@ -296,6 +307,7 @@ export interface FileRouteTypes {
     | '/understanding-high-cholesterol-what-your-numbers-mean'
     | '/understanding-pcos-symptoms-diagnosis-treatment'
     | '/why-dental-care-is-crucial'
+    | '/services/dental/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -321,6 +333,7 @@ export interface RootRouteChildren {
   UnderstandingHighCholesterolWhatYourNumbersMeanRoute: typeof UnderstandingHighCholesterolWhatYourNumbersMeanRoute
   UnderstandingPcosSymptomsDiagnosisTreatmentRoute: typeof UnderstandingPcosSymptomsDiagnosisTreatmentRoute
   WhyDentalCareIsCrucialRoute: typeof WhyDentalCareIsCrucialRoute
+  ServicesDentalSlugRoute: typeof ServicesDentalSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -479,6 +492,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhyDentalCareIsCrucialRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/dental/$slug': {
+      id: '/services/dental/$slug'
+      path: '/services/dental/$slug'
+      fullPath: '/services/dental/$slug'
+      preLoaderRoute: typeof ServicesDentalSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -510,6 +530,7 @@ const rootRouteChildren: RootRouteChildren = {
   UnderstandingPcosSymptomsDiagnosisTreatmentRoute:
     UnderstandingPcosSymptomsDiagnosisTreatmentRoute,
   WhyDentalCareIsCrucialRoute: WhyDentalCareIsCrucialRoute,
+  ServicesDentalSlugRoute: ServicesDentalSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
