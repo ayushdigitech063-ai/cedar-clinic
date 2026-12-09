@@ -297,7 +297,7 @@ function ServiceDetailPage() {
           {/* Right Side Content */}
           <div className="space-y-4">
             <h2 className="font-display text-2xl md:text-3xl font-bold text-primary">
-              {t("servicePage.aboutHeading", { name: service.name })}
+              {t("servicePage.aboutHeading", { name: displayName })}
             </h2>
             {aboutParagraphs.length > 0 ? (
               <div className="space-y-3 text-sm md:text-base text-slate-600 leading-relaxed text-left">
@@ -325,7 +325,7 @@ function ServiceDetailPage() {
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <p className="text-xs font-semibold uppercase tracking-widest text-primary/70">{t("servicePage.ourServices")}</p>
             <h2 className="font-display text-2xl md:text-3xl font-bold text-primary">
-              {t("servicePage.comprehensiveSolutions", { name: service.name })}
+              {t("servicePage.comprehensiveSolutions", { name: displayName })}
             </h2>
             <p className="text-sm text-slate-500">
               {t("servicePage.solutionsSubtitle")}
@@ -393,7 +393,7 @@ function ServiceDetailPage() {
         <section className="max-w-6xl mx-auto py-10 px-4">
           <div className="rounded-2xl border bg-white p-6 md:p-8 shadow-sm space-y-5">
             <h2 className="font-display text-2xl font-bold text-primary">
-              {t("servicePage.whoIsFor", { name: service.name })}
+              {t("servicePage.whoIsFor", { name: displayName })}
             </h2>
             <div className="grid sm:grid-cols-2 gap-3">
               {sections.whoIsFor.map((point, idx) => (
@@ -413,7 +413,7 @@ function ServiceDetailPage() {
           <div className="text-center max-w-2xl mx-auto space-y-2 mb-8">
             <p className="text-xs font-semibold uppercase tracking-widest text-primary/70">{t("servicePage.realResults")}</p>
             <h2 className="font-display text-2xl md:text-3xl font-bold text-primary">
-              {t("servicePage.beforeAfter", { name: service.name })}
+              {t("servicePage.beforeAfter", { name: displayName })}
             </h2>
           </div>
           <div className="grid sm:grid-cols-2 gap-6">
@@ -514,7 +514,7 @@ function ServiceDetailPage() {
       <section className="max-w-6xl mx-auto py-10 px-4">
         <div className="rounded-2xl bg-primary text-primary-foreground py-10 px-6 text-center space-y-3 shadow-md">
           <h2 className="font-display text-2xl md:text-3xl font-bold">
-            {t("servicePage.ctaHeading", { name: service.name })}
+            {t("servicePage.ctaHeading", { name: displayName })}
           </h2>
           <p className="text-sm text-primary-foreground/85 max-w-xl mx-auto">
             {t("servicePage.ctaSubtitle")}
