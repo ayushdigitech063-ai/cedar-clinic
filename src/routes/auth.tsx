@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [
+    { name: "robots", content: "noindex, nofollow" },
     { title: "Admin Sign In — Cedar Clinic" },
     { name: "description", content: "Sign in to manage Cedar Clinic appointments and services." },
     { property: "og:title", content: "Admin Sign In — Cedar Clinic" },

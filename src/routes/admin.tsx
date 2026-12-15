@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [
+    { name: "robots", content: "noindex, nofollow" },
     { title: "Admin — Cedar Clinic" },
     { name: "description", content: "Manage Cedar Clinic appointments, specialties, services, and doctor schedules." },
     { property: "og:title", content: "Admin — Cedar Clinic" },

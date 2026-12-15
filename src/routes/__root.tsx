@@ -71,27 +71,62 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Cedar Clinic — Modern Medical Care in Salmiya, Kuwait" },
-      { name: "description", content: "Dental, dermatology, internal medicine, and gynecology under one calm roof in Salmiya. Rated 4.8 on Google." },
-      { property: "og:title", content: "Cedar Clinic — Modern Medical Care in Salmiya, Kuwait" },
-      { property: "og:description", content: "Dental, dermatology, internal medicine, and gynecology under one calm roof in Salmiya. Rated 4.8 on Google." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Cedar Clinic — Modern Medical Care in Salmiya, Kuwait" },
-      { name: "twitter:description", content: "Dental, dermatology, internal medicine, and gynecology under one calm roof in Salmiya. Rated 4.8 on Google." },
-    ],
-    links: [
-      { rel: "preconnect", href: "https://pyandpnzdaujpamrpwog.supabase.co", crossOrigin: "anonymous" },
-      { rel: "dns-prefetch", href: "https://pyandpnzdaujpamrpwog.supabase.co" },
-      { rel: "preconnect", href: "https://storage.googleapis.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/png", href: "/favicon.png" },
-    ],
-  }),
+  head: ({ matches }) => {
+    const pathname = matches[matches.length - 1]?.pathname ?? "/";
+    const normalizedPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+    const canonicalUrl = `https://cedarclinic.net${normalizedPath}`;
+
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "robots", content: "index, follow" },
+        { title: "Cedar Clinic — Modern Medical Care in Salmiya, Kuwait" },
+        { name: "description", content: "Dental, dermatology, internal medicine, and gynecology under one calm roof in Salmiya. Rated 4.8 on Google." },
+        { property: "og:site_name", content: "Cedar Clinic" },
+        { property: "og:url", content: canonicalUrl },
+        { property: "og:title", content: "Cedar Clinic — Modern Medical Care in Salmiya, Kuwait" },
+        { property: "og:description", content: "Dental, dermatology, internal medicine, and gynecology under one calm roof in Salmiya. Rated 4.8 on Google." },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: "Cedar Clinic — Modern Medical Care in Salmiya, Kuwait" },
+        { name: "twitter:description", content: "Dental, dermatology, internal medicine, and gynecology under one calm roof in Salmiya. Rated 4.8 on Google." },
+      ],
+      links: [
+        { rel: "canonical", href: canonicalUrl },
+        { rel: "preconnect", href: "https://pyandpnzdaujpamrpwog.supabase.co", crossOrigin: "anonymous" },
+        { rel: "dns-prefetch", href: "https://pyandpnzdaujpamrpwog.supabase.co" },
+        { rel: "preconnect", href: "https://storage.googleapis.com", crossOrigin: "anonymous" },
+        { rel: "stylesheet", href: appCss },
+        { rel: "icon", type: "image/png", href: "/favicon.png" },
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "MedicalClinic",
+            name: "Cedar Clinic",
+            url: "https://cedarclinic.net",
+            logo: "https://cedarclinic.net/favicon.png",
+            description: "Dental, dermatology, internal medicine, gynecology, and cardiology under one calm roof in Salmiya, Kuwait.",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Salmiya",
+              addressCountry: "KW",
+            },
+            medicalSpecialty: [
+              "Dentistry",
+              "Dermatology",
+              "InternalMedicine",
+              "Gynecologic",
+              "Cardiovascular",
+            ],
+          }),
+        },
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
