@@ -107,14 +107,51 @@ type ServiceContentSections = {
   intro: string;
   about: string;
   treatments: string[];
+  processSteps: { title: string; description: string }[];
+  whiteningInfo: string;
+  comparisonTable: { feature: string; col1: string; col2: string }[];
+  hollywoodSmile: string[];
+  smileMakeover: string[];
+  costFactors: string[];
   whoIsFor: string[];
-  reviews: { name: string; text: string }[];
+  whyChoose: string[];
+  maintenanceTips: string[];
   faqs: { q: string; a: string }[];
   seoContent: string;
 };
 
+function parseLines(raw: unknown): string[] {
+  return String(raw ?? "")
+    .split("\n")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function parsePairs(raw: unknown): { title: string; description: string }[] {
+  return parseLines(raw).map((line) => {
+    const [title, ...rest] = line.split("|");
+    return { title: (title ?? "").trim(), description: rest.join("|").trim() };
+  });
+}
+
 function parseContent(raw: string | null, lang: string): ServiceContentSections {
-  if (!raw) return { intro: "", about: "", treatments: [], whoIsFor: [], reviews: [], faqs: [], seoContent: "" };
+  const empty: ServiceContentSections = {
+    intro: "",
+    about: "",
+    treatments: [],
+    processSteps: [],
+    whiteningInfo: "",
+    comparisonTable: [],
+    hollywoodSmile: [],
+    smileMakeover: [],
+    costFactors: [],
+    whoIsFor: [],
+    whyChoose: [],
+    maintenanceTips: [],
+    faqs: [],
+    seoContent: "",
+  };
+  if (!raw) return empty;
   try {
     const parsed = JSON.parse(raw);
     if (parsed && typeof parsed === "object") {
@@ -126,27 +163,14 @@ function parseContent(raw: string | null, lang: string): ServiceContentSections 
               : parsed.locales.en ?? parsed)
           : parsed;
       if ("about" in src || "intro" in src || "seoContent" in src || "seoTitle" in src) {
-        const treatments = String(src.treatments ?? "")
-          .split("\n")
-          .map((s) => s.trim())
-          .filter(Boolean);
-        const whoIsFor = String(src.whoIsFor ?? "")
-          .split("\n")
-          .map((s) => s.trim())
-          .filter(Boolean);
-        const reviews = String(src.reviews ?? "")
-          .split("\n")
+        const comparisonTable = parseLines(src.comparisonTable)
           .map((line) => {
-            const [name, ...rest] = line.split("|");
-            return { name: (name ?? "").trim(), text: rest.join("|").trim() };
+            const [feature, col1, col2] = line.split("|").map((s) => (s ?? "").trim());
+            return { feature: feature ?? "", col1: col1 ?? "", col2: col2 ?? "" };
           })
-          .filter((r) => r.name && r.text);
-        const faqs = String(src.faqs ?? "")
-          .split("\n")
-          .map((line) => {
-            const [q, ...rest] = line.split("|");
-            return { q: (q ?? "").trim(), a: rest.join("|").trim() };
-          })
+          .filter((r) => r.feature);
+        const faqs = parsePairs(src.faqs)
+          .map((p) => ({ q: p.title, a: p.description }))
           .filter((f) => f.q && f.a);
         return {
           menuName: String(src.menuName ?? "").trim(),
@@ -157,9 +181,16 @@ function parseContent(raw: string | null, lang: string): ServiceContentSections 
           afterImage: String(src.afterImage ?? "").trim(),
           intro: String(src.intro ?? "").trim(),
           about: String(src.about ?? "").trim(),
-          treatments,
-          whoIsFor,
-          reviews,
+          treatments: parseLines(src.treatments),
+          processSteps: parsePairs(src.processSteps).filter((s) => s.title),
+          whiteningInfo: String(src.whiteningInfo ?? "").trim(),
+          comparisonTable,
+          hollywoodSmile: parseLines(src.hollywoodSmile),
+          smileMakeover: parseLines(src.smileMakeover),
+          costFactors: parseLines(src.costFactors),
+          whoIsFor: parseLines(src.whoIsFor),
+          whyChoose: parseLines(src.whyChoose),
+          maintenanceTips: parseLines(src.maintenanceTips),
           faqs,
           seoContent: String(src.seoContent ?? "").trim(),
         };
@@ -168,7 +199,7 @@ function parseContent(raw: string | null, lang: string): ServiceContentSections 
   } catch {
     // Plain text fallback
   }
-  return { intro: "", about: raw.trim(), treatments: [], whoIsFor: [], reviews: [], faqs: [], seoContent: "" };
+  return { ...empty, about: raw.trim() };
 }
 
 function renderRichParagraph(text: string, idx: number) {
@@ -497,41 +528,140 @@ function ServiceDetailPage() {
         </section>
       )}
 
-      {/* Patient Reviews + Google Rating */}
-      {sections.reviews.length > 0 && (
-        <section className="bg-slate-50/70 border-t py-12 px-4">
-          <div className="max-w-6xl mx-auto space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-primary/70">{t("servicePage.reviewsLabel")}</p>
-                <h2 className="font-display text-2xl md:text-3xl font-bold text-primary">
-                  {t("servicePage.reviewsHeading")}
-                </h2>
+      {/* Treatment Process Steps */}
+      {sections.processSteps.length > 0 && (
+        <section className="max-w-6xl mx-auto px-4 py-12 space-y-6">
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-primary">
+            Our Treatment Process
+          </h2>
+          <div className="grid md:grid-cols-3 gap-5">
+            {sections.processSteps.map((step, idx) => (
+              <div key={idx} className="rounded-2xl border bg-white p-6 shadow-sm space-y-2">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
+                  {idx + 1}
+                </span>
+                <h3 className="font-semibold text-lg text-slate-900">{step.title}</h3>
+                {step.description && <p className="text-sm text-slate-600 leading-relaxed">{step.description}</p>}
               </div>
-              <div className="inline-flex items-center gap-2 rounded-full border bg-white px-4 py-2 shadow-sm w-fit">
-                <div className="flex text-amber-500">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-current" />
-                  ))}
-                </div>
-                <span className="text-sm font-bold text-slate-900">4.9</span>
-                <span className="text-xs text-slate-500">{t("servicePage.googleRating")}</span>
-              </div>
-            </div>
-            <div className="grid md:grid-cols-3 gap-5">
-              {sections.reviews.map((rev, idx) => (
-                <div key={idx} className="rounded-2xl border bg-white p-5 shadow-sm space-y-3">
-                  <div className="flex text-amber-500">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="h-3.5 w-3.5 fill-current" />
-                    ))}
-                  </div>
-                  <p className="text-sm text-slate-600 leading-relaxed">&ldquo;{rev.text}&rdquo;</p>
-                  <p className="text-xs font-semibold text-primary">— {rev.name}</p>
-                </div>
-              ))}
-            </div>
+            ))}
           </div>
+        </section>
+      )}
+
+      {/* Teeth Whitening Details */}
+      {sections.whiteningInfo && (
+        <section className="bg-slate-50/70 border-t py-12 px-4">
+          <div className="max-w-4xl mx-auto space-y-4 text-slate-700 leading-relaxed">
+            {sections.whiteningInfo.split(/\n\s*\n/).map((p, idx) => renderRichParagraph(p, idx))}
+          </div>
+        </section>
+      )}
+
+      {/* Comparison Table */}
+      {sections.comparisonTable.length > 0 && (
+        <section className="max-w-5xl mx-auto px-4 py-12 space-y-6">
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-primary text-center">
+            Emax and Nano Veneers Comparison
+          </h2>
+          <div className="overflow-x-auto rounded-2xl border bg-white shadow-sm">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="bg-slate-50 border-b text-slate-900 font-semibold">
+                  <th className="p-4">{sections.comparisonTable[0].feature}</th>
+                  <th className="p-4">{sections.comparisonTable[0].col1}</th>
+                  <th className="p-4">{sections.comparisonTable[0].col2}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y">
+                {sections.comparisonTable.slice(1).map((row, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50/50">
+                    <td className="p-4 font-medium text-slate-900">{row.feature}</td>
+                    <td className="p-4 text-slate-600">{row.col1}</td>
+                    <td className="p-4 text-slate-600">{row.col2}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {/* Hollywood Smile, Smile Makeover & Cost Factors */}
+      {(sections.hollywoodSmile.length > 0 || sections.smileMakeover.length > 0 || sections.costFactors.length > 0) && (
+        <section className="bg-slate-50/70 border-t py-12 px-4">
+          <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
+            {sections.hollywoodSmile.length > 0 && (
+              <div className="rounded-2xl border bg-white p-6 shadow-sm space-y-3">
+                <h3 className="font-display text-xl font-bold text-primary">Planning a Hollywood Smile</h3>
+                <ul className="space-y-2 text-sm text-slate-600">
+                  {sections.hollywoodSmile.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {sections.smileMakeover.length > 0 && (
+              <div className="rounded-2xl border bg-white p-6 shadow-sm space-y-3">
+                <h3 className="font-display text-xl font-bold text-primary">Smile Makeover Steps</h3>
+                <ul className="space-y-2 text-sm text-slate-600">
+                  {sections.smileMakeover.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {sections.costFactors.length > 0 && (
+              <div className="rounded-2xl border bg-white p-6 shadow-sm space-y-3">
+                <h3 className="font-display text-xl font-bold text-primary">What Affects the Cost?</h3>
+                <ul className="space-y-2 text-sm text-slate-600">
+                  {sections.costFactors.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* Why Choose Cedar Clinic & Maintenance Tips */}
+      {(sections.whyChoose.length > 0 || sections.maintenanceTips.length > 0) && (
+        <section className="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-6">
+          {sections.whyChoose.length > 0 && (
+            <div className="rounded-2xl border bg-white p-6 shadow-sm space-y-3">
+              <h2 className="font-display text-xl md:text-2xl font-bold text-primary">Why Choose Cedar Clinic</h2>
+              <ul className="space-y-2.5 text-sm text-slate-600">
+                {sections.whyChoose.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <ShieldCheck className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {sections.maintenanceTips.length > 0 && (
+            <div className="rounded-2xl border bg-white p-6 shadow-sm space-y-3">
+              <h2 className="font-display text-xl md:text-2xl font-bold text-primary">How to Maintain Your Results</h2>
+              <ul className="space-y-2.5 text-sm text-slate-600">
+                {sections.maintenanceTips.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <Sparkles className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
       )}
 

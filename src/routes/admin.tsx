@@ -226,8 +226,15 @@ type ServiceContentSections = {
   intro: string;
   about: string;
   treatments: string;
+  processSteps?: string;
+  whiteningInfo?: string;
+  comparisonTable?: string;
+  hollywoodSmile?: string;
+  smileMakeover?: string;
+  costFactors?: string;
   whoIsFor?: string;
-  reviews?: string;
+  whyChoose?: string;
+  maintenanceTips?: string;
   faqs: string;
   seoContent: string;
 };
@@ -244,8 +251,15 @@ const emptySections = (): ServiceContentSections => ({
   intro: "",
   about: "",
   treatments: "",
+  processSteps: "",
+  whiteningInfo: "",
+  comparisonTable: "",
+  hollywoodSmile: "",
+  smileMakeover: "",
+  costFactors: "",
   whoIsFor: "",
-  reviews: "",
+  whyChoose: "",
+  maintenanceTips: "",
   faqs: "",
   seoContent: "",
 });
@@ -275,8 +289,15 @@ function parseServiceContent(raw: string | null, fallbackSeoTitle = ""): MultiLa
               intro: String(src.intro ?? ""),
               about: String(src.about ?? ""),
               treatments: String(src.treatments ?? ""),
+              processSteps: String(src.processSteps ?? ""),
+              whiteningInfo: String(src.whiteningInfo ?? ""),
+              comparisonTable: String(src.comparisonTable ?? ""),
+              hollywoodSmile: String(src.hollywoodSmile ?? ""),
+              smileMakeover: String(src.smileMakeover ?? ""),
+              costFactors: String(src.costFactors ?? ""),
               whoIsFor: String(src.whoIsFor ?? ""),
-              reviews: String(src.reviews ?? ""),
+              whyChoose: String(src.whyChoose ?? ""),
+              maintenanceTips: String(src.maintenanceTips ?? ""),
               faqs: String(src.faqs ?? ""),
               seoContent: String(src.seoContent ?? ""),
             };
@@ -551,14 +572,83 @@ function ServicesAdmin() {
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Patient Reviews (Format: Name | Review — one per line)</label>
+                <label className="block text-xs font-medium text-slate-600 mb-1">Treatment Process Steps (Format: Step Title | Description — one per line)</label>
                 <textarea
                   rows={3}
-                  placeholder={"Sara K. | Amazing results, painless and very professional team!\nAhmed M. | Best dental clinic in Salmiya, highly recommended."}
-                  value={sections.reviews ?? ""}
-                  onChange={(e) => setSections({ ...sections, reviews: e.target.value })}
+                  placeholder={"Book | Choose a time online or call +965 9948 1111.\nConsult | We examine your teeth and explain options and costs."}
+                  value={sections.processSteps ?? ""}
+                  onChange={(e) => setSections({ ...sections, processSteps: e.target.value })}
                   className="w-full rounded border px-3 py-2 text-sm"
                 />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-600 mb-1">Procedure / Treatment Details</label>
+                <textarea
+                  rows={3}
+                  placeholder="Detailed overview of what to expect during the procedure..."
+                  value={sections.whiteningInfo ?? ""}
+                  onChange={(e) => setSections({ ...sections, whiteningInfo: e.target.value })}
+                  className="w-full rounded border px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-600 mb-1">Comparison Table (Format: Feature | Option 1 | Option 2 — first line is header)</label>
+                <textarea
+                  rows={4}
+                  placeholder={"Feature | Option A | Option B\nMaterial | Detail A | Detail B"}
+                  value={sections.comparisonTable ?? ""}
+                  onChange={(e) => setSections({ ...sections, comparisonTable: e.target.value })}
+                  className="w-full rounded border px-3 py-2 text-sm"
+                />
+              </div>
+              <div className="grid sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-slate-600 mb-1">Key Planning Points (one per line)</label>
+                  <textarea
+                    rows={3}
+                    value={sections.hollywoodSmile ?? ""}
+                    onChange={(e) => setSections({ ...sections, hollywoodSmile: e.target.value })}
+                    className="w-full rounded border px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-slate-600 mb-1">Treatment / Makeover Steps (one per line)</label>
+                  <textarea
+                    rows={3}
+                    value={sections.smileMakeover ?? ""}
+                    onChange={(e) => setSections({ ...sections, smileMakeover: e.target.value })}
+                    className="w-full rounded border px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-slate-600 mb-1">What Affects the Cost? (one per line)</label>
+                  <textarea
+                    rows={3}
+                    value={sections.costFactors ?? ""}
+                    onChange={(e) => setSections({ ...sections, costFactors: e.target.value })}
+                    className="w-full rounded border px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-slate-600 mb-1">Why Choose Cedar Clinic (one per line)</label>
+                  <textarea
+                    rows={3}
+                    value={sections.whyChoose ?? ""}
+                    onChange={(e) => setSections({ ...sections, whyChoose: e.target.value })}
+                    className="w-full rounded border px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-slate-600 mb-1">Aftercare / Maintenance Tips (one per line)</label>
+                  <textarea
+                    rows={3}
+                    value={sections.maintenanceTips ?? ""}
+                    onChange={(e) => setSections({ ...sections, maintenanceTips: e.target.value })}
+                    className="w-full rounded border px-3 py-2 text-sm"
+                  />
+                </div>
               </div>
               <div>
                 <label className="block text-xs font-medium text-slate-600 mb-1">FAQs</label>
