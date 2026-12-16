@@ -18,7 +18,71 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 
+function parseMetaHtml(html: string): Array<Record<string, string>> {
+  if (!html.trim()) return [];
+  const tags: Array<Record<string, string>> = [];
+  const metaRegex = /<meta\s+([^>]+?)\s*\/?>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = metaRegex.exec(html)) !== null) {
+    const attrs: Record<string, string> = {};
+    const attrRegex = /([a-zA-Z0-9:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+    let attrMatch: RegExpExecArray | null;
+    while ((attrMatch = attrRegex.exec(match[1])) !== null) {
+      attrs[attrMatch[1]] = attrMatch[2] ?? attrMatch[3] ?? "";
+    }
+    if (Object.keys(attrs).length > 0) tags.push(attrs);
+  }
+  return tags;
+}
+
 export const Route = createFileRoute("/services/dental/$slug")({
+  loader: async ({ params }) => {
+    const { data } = await supabase
+      .from("services")
+      .select("name,seo_title,content")
+      .eq("slug", params.slug)
+      .maybeSingle();
+    return data ?? null;
+  },
+  head: ({ loaderData }) => {
+    if (!loaderData) return {};
+    let seo: { metaTitle?: string; metaDescription?: string; ogHtml?: string; xCardHtml?: string; schemaJson?: string } = {};
+    try {
+      const parsed = loaderData.content ? JSON.parse(loaderData.content) : null;
+      if (parsed?.seo && typeof parsed.seo === "object") seo = parsed.seo;
+    } catch { /* ignore */ }
+
+    const title = seo.metaTitle?.trim() || loaderData.seo_title?.trim() || `${loaderData.name} | Cedar Clinic`;
+    const description = seo.metaDescription?.trim();
+    const meta: Array<Record<string, string>> = [
+      { title },
+      { property: "og:title", content: title },
+      { name: "twitter:title", content: title },
+    ];
+    if (description) {
+      meta.push(
+        { name: "description", content: description },
+        { property: "og:description", content: description },
+        { name: "twitter:description", content: description },
+      );
+    }
+    if (seo.ogHtml) {
+      meta.push(...parseMetaHtml(seo.ogHtml));
+    }
+    if (seo.xCardHtml) {
+      meta.push(...parseMetaHtml(seo.xCardHtml));
+    }
+
+    const scripts: Array<{ type: string; children: string }> = [];
+    if (seo.schemaJson?.trim()) {
+      try {
+        JSON.parse(seo.schemaJson);
+        scripts.push({ type: "application/ld+json", children: seo.schemaJson.trim() });
+      } catch { /* ignore invalid JSON */ }
+    }
+
+    return { meta, scripts };
+  },
   component: ServiceDetailPage,
 });
 

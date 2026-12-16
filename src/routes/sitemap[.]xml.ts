@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
+import { supabase } from "@/integrations/supabase/client";
 
 const BASE_URL = "https://cedarclinic.net";
 
@@ -36,7 +37,28 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const urls = entries.map((e) =>
+        let dynamicEntries: SitemapEntry[] = [];
+        try {
+          const { data } = await supabase
+            .from("services")
+            .select("slug")
+            .not("slug", "is", null);
+
+          if (data) {
+            const existingPaths = new Set(entries.map((e) => e.path));
+            dynamicEntries = data
+              .map((row) => String(row.slug ?? "").trim().replace(/^\/+/, ""))
+              .filter(Boolean)
+              .map((slug) => `/services/dental/${slug}`)
+              .filter((path) => !existingPaths.has(path))
+              .map((path) => ({ path, changefreq: "monthly" as const, priority: "0.8" }));
+          }
+        } catch {
+          // Fall back to static entries if Supabase is unreachable
+        }
+
+        const allEntries = [...entries, ...dynamicEntries];
+        const urls = allEntries.map((e) =>
           [
             `  <url>`,
             `    <loc>${BASE_URL}${e.path}</loc>`,

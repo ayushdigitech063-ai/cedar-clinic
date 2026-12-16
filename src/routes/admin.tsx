@@ -311,6 +311,7 @@ function ServicesAdmin() {
   const [activeLang, setActiveLang] = useState<LangCode>("en");
   const [langSections, setLangSections] = useState<MultiLangServiceContent>(() => parseServiceContent(null));
   const [faqDraft, setFaqDraft] = useState({ q: "", a: "" });
+  const [seoMeta, setSeoMeta] = useState({ metaTitle: "", metaDescription: "", ogHtml: "", xCardHtml: "", schemaJson: "" });
 
   const sections = langSections[activeLang];
   const setSections = (next: ServiceContentSections) =>
@@ -355,7 +356,25 @@ function ServicesAdmin() {
                 <td className="p-3"><input defaultValue={r.slug ?? ""} placeholder="e.g. cosmetic-dentistry-in-kuwait" onBlur={async (e) => { await supabase.from("services").update({ slug: e.target.value || null }).eq("id", r.id); load(); }} className="w-full border-b text-xs text-slate-600" /></td>
                 <td className="p-3"><input type="number" step="0.01" defaultValue={r.price ?? ""} onBlur={async (e) => { const v = e.target.value === "" ? null : +e.target.value; await supabase.from("services").update({ price: v }).eq("id", r.id); load(); }} className="w-20 border-b" /></td>
                 <td className="p-3 text-right space-x-2 whitespace-nowrap">
-                  <button onClick={() => { setEditing(r); setActiveLang("en"); setLangSections(parseServiceContent(r.content, r.seo_title ?? "")); }} className="text-xs text-[#1f6feb] hover:underline">Edit Content</button>
+                  <button onClick={() => {
+                    setEditing(r);
+                    setActiveLang("en");
+                    setLangSections(parseServiceContent(r.content, r.seo_title ?? ""));
+                    let parsedSeo = { metaTitle: r.seo_title ?? "", metaDescription: "", ogHtml: "", xCardHtml: "", schemaJson: "" };
+                    try {
+                      const raw = r.content ? JSON.parse(r.content) : null;
+                      if (raw?.seo && typeof raw.seo === "object") {
+                        parsedSeo = {
+                          metaTitle: String(raw.seo.metaTitle ?? r.seo_title ?? ""),
+                          metaDescription: String(raw.seo.metaDescription ?? ""),
+                          ogHtml: String(raw.seo.ogHtml ?? ""),
+                          xCardHtml: String(raw.seo.xCardHtml ?? ""),
+                          schemaJson: String(raw.seo.schemaJson ?? ""),
+                        };
+                      }
+                    } catch { /* ignore */ }
+                    setSeoMeta(parsedSeo);
+                  }} className="text-xs text-[#1f6feb] hover:underline">Edit Content</button>
                   <button onClick={async () => { await supabase.from("services").delete().eq("id", r.id); load(); }} className="text-xs text-red-600 hover:underline">Delete</button>
                 </td>
               </tr>))}</tbody>
@@ -618,6 +637,64 @@ function ServicesAdmin() {
                   className="w-full rounded border px-3 py-2 text-sm"
                 />
               </div>
+
+              <div className="border-t pt-4 mt-4 space-y-3">
+                <h4 className="text-sm font-semibold text-slate-800">SEO &amp; Schema (Meta, OG/X HTML, JSON-LD)</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-slate-600 mb-1">Meta Title</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Dental Implants in Salmiya | Cedar Clinic"
+                      value={seoMeta.metaTitle}
+                      onChange={(e) => setSeoMeta({ ...seoMeta, metaTitle: e.target.value })}
+                      className="w-full rounded border px-3 py-1.5 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-slate-600 mb-1">Meta Description</label>
+                    <input
+                      type="text"
+                      placeholder="Short summary for Google search results (150-160 chars)"
+                      value={seoMeta.metaDescription}
+                      onChange={(e) => setSeoMeta({ ...seoMeta, metaDescription: e.target.value })}
+                      className="w-full rounded border px-3 py-1.5 text-sm"
+                    />
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-slate-600 mb-1">OG Tags (HTML)</label>
+                    <textarea
+                      rows={3}
+                      placeholder={'<meta property="og:title" content="..." />\n<meta property="og:image" content="..." />'}
+                      value={seoMeta.ogHtml}
+                      onChange={(e) => setSeoMeta({ ...seoMeta, ogHtml: e.target.value })}
+                      className="w-full rounded border px-3 py-2 text-xs font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-slate-600 mb-1">X (Twitter) Cards (HTML)</label>
+                    <textarea
+                      rows={3}
+                      placeholder={'<meta name="twitter:card" content="summary_large_image" />\n<meta name="twitter:title" content="..." />'}
+                      value={seoMeta.xCardHtml}
+                      onChange={(e) => setSeoMeta({ ...seoMeta, xCardHtml: e.target.value })}
+                      className="w-full rounded border px-3 py-2 text-xs font-mono"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-slate-600 mb-1">Schema (JSON-LD)</label>
+                  <textarea
+                    rows={4}
+                    placeholder={'{\n  "@context": "https://schema.org",\n  "@type": "MedicalProcedure",\n  "name": "..."\n}'}
+                    value={seoMeta.schemaJson}
+                    onChange={(e) => setSeoMeta({ ...seoMeta, schemaJson: e.target.value })}
+                    className="w-full rounded border px-3 py-2 text-xs font-mono"
+                  />
+                </div>
+              </div>
             </div>
             <div className="flex justify-end gap-2">
               <button onClick={() => setEditing(null)} className="rounded border px-4 py-1.5 text-sm">Cancel</button>
@@ -631,11 +708,12 @@ function ServicesAdmin() {
                     faqs: en.faqs,
                     seoContent: en.seoContent,
                     locales: langSections,
+                    seo: seoMeta,
                   };
                   await supabase.from("services").update({
                     name: editing.name,
                     slug: editing.slug || null,
-                    seo_title: editing.seo_title || null,
+                    seo_title: seoMeta.metaTitle || editing.seo_title || null,
                     content: JSON.stringify(payload),
                   }).eq("id", editing.id);
                   setEditing(null);
