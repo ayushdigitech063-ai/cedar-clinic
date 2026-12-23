@@ -75,29 +75,36 @@ export function Header() {
   const closeServices = () => {
     closeTimer.current = setTimeout(() => setServicesOpen(false), 150);
   };
-  const [dentalSubs, setDentalSubs] = useState<{ id: string; name: string; slug: string }[]>([]);
+  const [subsByRoute, setSubsByRoute] = useState<Record<string, { id: string; name: string; slug: string }[]>>({});
 
   useEffect(() => {
     let active = true;
-    async function loadDentalSubs() {
-      const { data: cat } = await supabase
-        .from("categories")
-        .select("id")
-        .ilike("name", "%dent%")
-        .limit(1)
-        .maybeSingle();
-      if (!cat || !active) return;
-      const { data: svcs } = await supabase
-        .from("services")
-        .select("id,name,slug")
-        .eq("category_id", cat.id)
-        .not("slug", "is", null)
-        .order("sort_order");
-      if (active && svcs) {
-        setDentalSubs(svcs.filter((s): s is { id: string; name: string; slug: string } => Boolean(s.slug)));
+    async function loadAllSubs() {
+      const [{ data: cats }, { data: svcs }] = await Promise.all([
+        supabase.from("categories").select("id,name"),
+        supabase.from("services").select("id,name,slug,category_id").not("slug", "is", null).order("sort_order"),
+      ]);
+      if (!active || !cats || !svcs) return;
+      const routeForCat = (name: string) => {
+        const n = name.toLowerCase();
+        if (n.includes("dent")) return "/dental";
+        if (n.includes("derm")) return "/dermatology";
+        if (n.includes("internal")) return "/internal-medicine";
+        if (n.includes("gyn")) return "/gynecology";
+        if (n.includes("cardio")) return "/cardiology";
+        return `/${n.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+      };
+      const catRouteMap = new Map(cats.map((c) => [c.id, routeForCat(c.name)]));
+      const grouped: Record<string, { id: string; name: string; slug: string }[]> = {};
+      for (const s of svcs) {
+        if (!s.slug || s.slug.startsWith("__cat_")) continue;
+        const route = catRouteMap.get(s.category_id);
+        if (!route) continue;
+        (grouped[route] ??= []).push({ id: s.id, name: s.name, slug: s.slug });
       }
+      setSubsByRoute(grouped);
     }
-    loadDentalSubs();
+    loadAllSubs();
     return () => { active = false; };
   }, []);
   const [scrolled, setScrolled] = useState(false);
@@ -238,14 +245,15 @@ export function Header() {
                   }
                   const color = serviceColors[s.to];
                   const isActive = !!color && pathname === s.to;
-                  if (s.to === "/dental" && dentalSubs.length > 0) {
+                  const subs = subsByRoute[s.to] ?? [];
+                  if (subs.length > 0) {
                     return (
                       <DropdownMenuSub key={s.to}>
                         <DropdownMenuSubTrigger className={cn("cursor-pointer", color?.hover, isActive && color?.active)}>
-                          <Link to="/dental" className="w-full">{s.label}</Link>
+                          <Link to={s.to} className="w-full">{s.label}</Link>
                         </DropdownMenuSubTrigger>
                         <DropdownMenuSubContent className="w-60 max-h-80 overflow-y-auto">
-                          {dentalSubs.map((sub) => (
+                          {subs.map((sub) => (
                             <DropdownMenuItem key={sub.id} asChild className="cursor-pointer">
                               <Link to="/services/dental/$slug" params={{ slug: sub.slug }}>{sub.name}</Link>
                             </DropdownMenuItem>
@@ -370,9 +378,9 @@ export function Header() {
                             >
                               {s.label}
                             </Link>
-                            {s.to === "/dental" && dentalSubs.length > 0 && (
+                            {(subsByRoute[s.to] ?? []).length > 0 && (
                               <div className="flex flex-col gap-1 pl-4 ml-2 border-l border-border/60 my-1">
-                                {dentalSubs.map((sub) => (
+                                {(subsByRoute[s.to] ?? []).map((sub) => (
                                   <Link
                                     key={sub.id}
                                     to="/services/dental/$slug"
