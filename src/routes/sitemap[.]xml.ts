@@ -48,7 +48,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             const existingPaths = new Set(entries.map((e) => e.path));
             dynamicEntries = data
               .map((row) => String(row.slug ?? "").trim().replace(/^\/+/, ""))
-              .filter(Boolean)
+              .filter((slug) => Boolean(slug) && !slug.startsWith("__cat_"))
               .map((slug) => `/services/dental/${slug}`)
               .filter((path) => !existingPaths.has(path))
               .map((path) => ({ path, changefreq: "monthly" as const, priority: "0.8" }));

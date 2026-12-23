@@ -172,8 +172,36 @@ function Appointments() {
 function CategoriesAdmin() {
   const [rows, setRows] = useState<{ id: string; name: string; sort_order: number }[]>([]);
   const [name, setName] = useState(""); const [sort, setSort] = useState(0);
+  const [editingCat, setEditingCat] = useState<{ id: string; name: string } | null>(null);
+  const [catHtml, setCatHtml] = useState("");
+  const [catSeo, setCatSeo] = useState({ metaTitle: "", metaDescription: "", ogHtml: "", xCardHtml: "", schemaJson: "" });
+
   async function load() { const { data } = await supabase.from("categories").select("*").order("sort_order"); setRows(data ?? []); }
   useEffect(() => { load(); }, []);
+
+  async function openCatEditor(r: { id: string; name: string }) {
+    const catSlug = `__cat_${r.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+    const { data } = await supabase.from("services").select("seo_title,content").eq("slug", catSlug).maybeSingle();
+    let html = "";
+    let seo = { metaTitle: data?.seo_title ?? "", metaDescription: "", ogHtml: "", xCardHtml: "", schemaJson: "" };
+    try {
+      const parsed = data?.content ? JSON.parse(data.content) : null;
+      if (typeof parsed?.fullPageContent === "string") html = parsed.fullPageContent;
+      if (parsed?.seo && typeof parsed.seo === "object") {
+        seo = {
+          metaTitle: String(parsed.seo.metaTitle ?? data?.seo_title ?? ""),
+          metaDescription: String(parsed.seo.metaDescription ?? ""),
+          ogHtml: String(parsed.seo.ogHtml ?? ""),
+          xCardHtml: String(parsed.seo.xCardHtml ?? ""),
+          schemaJson: String(parsed.seo.schemaJson ?? ""),
+        };
+      }
+    } catch { /* ignore */ }
+    setCatHtml(html);
+    setCatSeo(seo);
+    setEditingCat(r);
+  }
+
   return (
     <div className="grid md:grid-cols-[1fr_320px] gap-6">
       <div className="overflow-auto rounded-lg border bg-white">
@@ -183,7 +211,10 @@ function CategoriesAdmin() {
             <tr key={r.id} className="border-t">
               <td className="p-3"><input defaultValue={r.name} onBlur={async (e) => { await supabase.from("categories").update({ name: e.target.value }).eq("id", r.id); load(); }} className="w-full border-b" /></td>
               <td className="p-3 w-24"><input type="number" defaultValue={r.sort_order} onBlur={async (e) => { await supabase.from("categories").update({ sort_order: +e.target.value }).eq("id", r.id); load(); }} className="w-20 border-b" /></td>
-              <td className="p-3 text-right"><button onClick={async () => { await supabase.from("categories").delete().eq("id", r.id); load(); }} className="text-xs text-red-600">Delete</button></td>
+              <td className="p-3 text-right space-x-2 whitespace-nowrap">
+                <button onClick={() => openCatEditor(r)} className="text-xs text-[#1f6feb] hover:underline">Edit Content</button>
+                <button onClick={async () => { await supabase.from("categories").delete().eq("id", r.id); load(); }} className="text-xs text-red-600 hover:underline">Delete</button>
+              </td>
             </tr>))}</tbody>
         </table>
       </div>
@@ -193,6 +224,69 @@ function CategoriesAdmin() {
         <Input type="number" placeholder="Sort" value={sort} onChange={(e) => setSort(+e.target.value)} />
         <button onClick={async () => { if (!name) return; await supabase.from("categories").insert({ name, sort_order: sort }); setName(""); load(); }} className="rounded bg-[#1f6feb] text-white px-3 py-1.5 text-sm">Add</button>
       </div>
+      {editingCat && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-lg bg-white p-6 space-y-4">
+            <h3 className="text-lg font-semibold">Edit Category: {editingCat.name}</h3>
+            <div className="space-y-2">
+              <label className="block text-sm font-semibold text-slate-800">Full Page Content (HTML / Source Code)</label>
+              <textarea
+                rows={8}
+                placeholder={"<h2>Category Page Heading</h2>\n<p>Your content here...</p>"}
+                value={catHtml}
+                onChange={(e) => setCatHtml(e.target.value)}
+                className="w-full rounded border px-3 py-2 text-sm font-mono"
+              />
+            </div>
+            <div className="border-t pt-4 space-y-3">
+              <h4 className="text-sm font-semibold text-slate-800">SEO &amp; Schema (Meta, OG/X HTML, JSON-LD)</h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-slate-600 mb-1">Meta Title</label>
+                  <input type="text" value={catSeo.metaTitle} onChange={(e) => setCatSeo({ ...catSeo, metaTitle: e.target.value })} className="w-full rounded border px-3 py-1.5 text-sm" />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-slate-600 mb-1">Meta Description</label>
+                  <input type="text" value={catSeo.metaDescription} onChange={(e) => setCatSeo({ ...catSeo, metaDescription: e.target.value })} className="w-full rounded border px-3 py-1.5 text-sm" />
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-slate-600 mb-1">OG Tags (HTML)</label>
+                  <textarea rows={3} value={catSeo.ogHtml} onChange={(e) => setCatSeo({ ...catSeo, ogHtml: e.target.value })} className="w-full rounded border px-3 py-2 text-xs font-mono" />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-slate-600 mb-1">X (Twitter) Cards (HTML)</label>
+                  <textarea rows={3} value={catSeo.xCardHtml} onChange={(e) => setCatSeo({ ...catSeo, xCardHtml: e.target.value })} className="w-full rounded border px-3 py-2 text-xs font-mono" />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-600 mb-1">Schema (JSON-LD)</label>
+                <textarea rows={4} value={catSeo.schemaJson} onChange={(e) => setCatSeo({ ...catSeo, schemaJson: e.target.value })} className="w-full rounded border px-3 py-2 text-xs font-mono" />
+              </div>
+            </div>
+            <div className="flex justify-end gap-2">
+              <button onClick={() => setEditingCat(null)} className="rounded border px-4 py-1.5 text-sm">Cancel</button>
+              <button
+                onClick={async () => {
+                  const catSlug = `__cat_${editingCat.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+                  const payload = JSON.stringify({ fullPageContent: catHtml.trim(), seo: catSeo });
+                  const { data: existing } = await supabase.from("services").select("id").eq("slug", catSlug).maybeSingle();
+                  if (existing) {
+                    await supabase.from("services").update({ seo_title: catSeo.metaTitle || null, content: payload }).eq("id", existing.id);
+                  } else {
+                    await supabase.from("services").insert({ category_id: editingCat.id, name: editingCat.name, slug: catSlug, seo_title: catSeo.metaTitle || null, content: payload });
+                  }
+                  setEditingCat(null);
+                }}
+                className="rounded bg-[#1f6feb] text-white px-4 py-1.5 text-sm"
+              >
+                Save Changes
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -333,6 +427,7 @@ function ServicesAdmin() {
   const [langSections, setLangSections] = useState<MultiLangServiceContent>(() => parseServiceContent(null));
   const [faqDraft, setFaqDraft] = useState({ q: "", a: "" });
   const [seoMeta, setSeoMeta] = useState({ metaTitle: "", metaDescription: "", ogHtml: "", xCardHtml: "", schemaJson: "" });
+  const [fullPageContent, setFullPageContent] = useState("");
 
   const sections = langSections[activeLang];
   const setSections = (next: ServiceContentSections) =>
@@ -395,6 +490,12 @@ function ServicesAdmin() {
                       }
                     } catch { /* ignore */ }
                     setSeoMeta(parsedSeo);
+                    try {
+                      const raw = r.content ? JSON.parse(r.content) : null;
+                      setFullPageContent(typeof raw?.fullPageContent === "string" ? raw.fullPageContent : "");
+                    } catch {
+                      setFullPageContent("");
+                    }
                   }} className="text-xs text-[#1f6feb] hover:underline">Edit Content</button>
                   <button onClick={async () => { await supabase.from("services").delete().eq("id", r.id); load(); }} className="text-xs text-red-600 hover:underline">Delete</button>
                 </td>
@@ -488,243 +589,16 @@ function ServicesAdmin() {
                   }}
                 />
               </div>
-              <div className="grid sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">Hero Background Image URL</label>
-                  <Input
-                    placeholder="https://... (paste image URL)"
-                    value={sections.heroImage ?? ""}
-                    onChange={(e) => setSections({ ...sections, heroImage: e.target.value })}
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">About Section Image URL</label>
-                  <Input
-                    placeholder="https://... (paste image URL)"
-                    value={sections.aboutImage ?? ""}
-                    onChange={(e) => setSections({ ...sections, aboutImage: e.target.value })}
-                  />
-                </div>
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Hero Intro (Short 1-2 lines for top banner)</label>
+
+              <div className="border-t pt-4 mt-4 space-y-2">
+                <label className="block text-sm font-semibold text-slate-800">Full Page Content (HTML / Source Code)</label>
+                <p className="text-xs text-slate-500">Paste HTML (&lt;h2&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;table&gt;) or plain text.</p>
                 <textarea
-                  rows={2}
-                  placeholder="e.g. Transform your smile with advanced cosmetic dentistry in Salmiya, Kuwait."
-                  value={sections.intro}
-                  onChange={(e) => setSections({ ...sections, intro: e.target.value })}
-                  className="w-full rounded border px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-medium text-slate-600">About / Overview (Main content)</label>
-                  <div className="flex gap-1">
-                    <button type="button" onClick={() => setSections({ ...sections, about: `${sections.about} **bold text**`.trim() })} className="rounded border px-2 py-0.5 text-xs font-bold hover:bg-slate-100">B</button>
-                    <button type="button" onClick={() => setSections({ ...sections, about: `${sections.about} *italic text*`.trim() })} className="rounded border px-2 py-0.5 text-xs italic hover:bg-slate-100">I</button>
-                    <button type="button" onClick={() => setSections({ ...sections, about: `${sections.about}\n\n## Heading`.trim() })} className="rounded border px-2 py-0.5 text-xs font-semibold hover:bg-slate-100">H2</button>
-                  </div>
-                </div>
-                <textarea
-                  rows={4}
-                  placeholder="Write detailed overview paragraphs... (Use **bold**, *italic*, ## Heading)"
-                  value={sections.about}
-                  onChange={(e) => setSections({ ...sections, about: e.target.value })}
-                  className="w-full rounded border px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Key Treatments / Benefits (One per line)</label>
-                <textarea
-                  rows={4}
-                  placeholder={"Teeth Whitening\nHollywood Smile\nEmax & Nano Veneers"}
-                  value={sections.treatments}
-                  onChange={(e) => setSections({ ...sections, treatments: e.target.value })}
-                  className="w-full rounded border px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Who Is This Treatment For? (One point per line)</label>
-                <textarea
-                  rows={3}
-                  placeholder={"Stained or discolored teeth\nChipped or uneven teeth\nGaps between front teeth"}
-                  value={sections.whoIsFor ?? ""}
-                  onChange={(e) => setSections({ ...sections, whoIsFor: e.target.value })}
-                  className="w-full rounded border px-3 py-2 text-sm"
-                />
-              </div>
-              <div className="grid sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">Before Image URL</label>
-                  <Input
-                    placeholder="https://... (before photo)"
-                    value={sections.beforeImage ?? ""}
-                    onChange={(e) => setSections({ ...sections, beforeImage: e.target.value })}
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">After Image URL</label>
-                  <Input
-                    placeholder="https://... (after photo)"
-                    value={sections.afterImage ?? ""}
-                    onChange={(e) => setSections({ ...sections, afterImage: e.target.value })}
-                  />
-                </div>
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Treatment Process Steps (Format: Step Title | Description — one per line)</label>
-                <textarea
-                  rows={3}
-                  placeholder={"Book | Choose a time online or call +965 9948 1111.\nConsult | We examine your teeth and explain options and costs."}
-                  value={sections.processSteps ?? ""}
-                  onChange={(e) => setSections({ ...sections, processSteps: e.target.value })}
-                  className="w-full rounded border px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Procedure / Treatment Details</label>
-                <textarea
-                  rows={3}
-                  placeholder="Detailed overview of what to expect during the procedure..."
-                  value={sections.whiteningInfo ?? ""}
-                  onChange={(e) => setSections({ ...sections, whiteningInfo: e.target.value })}
-                  className="w-full rounded border px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Comparison Table (Format: Feature | Option 1 | Option 2 — first line is header)</label>
-                <textarea
-                  rows={4}
-                  placeholder={"Feature | Option A | Option B\nMaterial | Detail A | Detail B"}
-                  value={sections.comparisonTable ?? ""}
-                  onChange={(e) => setSections({ ...sections, comparisonTable: e.target.value })}
-                  className="w-full rounded border px-3 py-2 text-sm"
-                />
-              </div>
-              <div className="grid sm:grid-cols-3 gap-3">
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">Key Planning Points (one per line)</label>
-                  <textarea
-                    rows={3}
-                    value={sections.hollywoodSmile ?? ""}
-                    onChange={(e) => setSections({ ...sections, hollywoodSmile: e.target.value })}
-                    className="w-full rounded border px-3 py-2 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">Treatment / Makeover Steps (one per line)</label>
-                  <textarea
-                    rows={3}
-                    value={sections.smileMakeover ?? ""}
-                    onChange={(e) => setSections({ ...sections, smileMakeover: e.target.value })}
-                    className="w-full rounded border px-3 py-2 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">What Affects the Cost? (one per line)</label>
-                  <textarea
-                    rows={3}
-                    value={sections.costFactors ?? ""}
-                    onChange={(e) => setSections({ ...sections, costFactors: e.target.value })}
-                    className="w-full rounded border px-3 py-2 text-sm"
-                  />
-                </div>
-              </div>
-              <div className="grid sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">Why Choose Cedar Clinic (one per line)</label>
-                  <textarea
-                    rows={3}
-                    value={sections.whyChoose ?? ""}
-                    onChange={(e) => setSections({ ...sections, whyChoose: e.target.value })}
-                    className="w-full rounded border px-3 py-2 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 mb-1">Aftercare / Maintenance Tips (one per line)</label>
-                  <textarea
-                    rows={3}
-                    value={sections.maintenanceTips ?? ""}
-                    onChange={(e) => setSections({ ...sections, maintenanceTips: e.target.value })}
-                    className="w-full rounded border px-3 py-2 text-sm"
-                  />
-                </div>
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">FAQs</label>
-                {sections.faqs.trim() && (
-                  <div className="space-y-2 mb-2">
-                    {sections.faqs
-                      .split("\n")
-                      .map((l) => l.trim())
-                      .filter(Boolean)
-                      .map((line, idx) => {
-                        const [q, ...rest] = line.split("|");
-                        return (
-                          <div key={idx} className="flex items-start justify-between gap-2 rounded border bg-slate-50 p-2 text-xs">
-                            <div>
-                              <p className="font-medium text-slate-800">{q?.trim()}</p>
-                              <p className="text-slate-600">{rest.join("|").trim()}</p>
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                const lines = sections.faqs.split("\n").map((l) => l.trim()).filter(Boolean);
-                                lines.splice(idx, 1);
-                                setSections({ ...sections, faqs: lines.join("\n") });
-                              }}
-                              className="text-red-600 hover:underline shrink-0"
-                            >
-                              Remove
-                            </button>
-                          </div>
-                        );
-                      })}
-                  </div>
-                )}
-                <div className="space-y-2 rounded border p-2.5 bg-slate-50/50">
-                  <Input
-                    placeholder="FAQ Question"
-                    value={faqDraft.q}
-                    onChange={(e) => setFaqDraft({ ...faqDraft, q: e.target.value })}
-                  />
-                  <textarea
-                    rows={2}
-                    placeholder="FAQ Answer"
-                    value={faqDraft.a}
-                    onChange={(e) => setFaqDraft({ ...faqDraft, a: e.target.value })}
-                    className="w-full rounded border px-3 py-2 text-sm bg-white"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (!faqDraft.q.trim() || !faqDraft.a.trim()) return;
-                      const entry = `${faqDraft.q.trim()} | ${faqDraft.a.trim()}`;
-                      const next = sections.faqs.trim() ? `${sections.faqs.trim()}\n${entry}` : entry;
-                      setSections({ ...sections, faqs: next });
-                      setFaqDraft({ q: "", a: "" });
-                    }}
-                    className="rounded bg-slate-800 text-white px-3 py-1 text-xs hover:bg-slate-700"
-                  >
-                    + Add FAQ
-                  </button>
-                </div>
-              </div>
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-medium text-slate-600">SEO Content (Bottom detailed SEO section)</label>
-                  <div className="flex gap-1">
-                    <button type="button" onClick={() => setSections({ ...sections, seoContent: `${sections.seoContent} **bold text**`.trim() })} className="rounded border px-2 py-0.5 text-xs font-bold hover:bg-slate-100">B</button>
-                    <button type="button" onClick={() => setSections({ ...sections, seoContent: `${sections.seoContent} *italic text*`.trim() })} className="rounded border px-2 py-0.5 text-xs italic hover:bg-slate-100">I</button>
-                    <button type="button" onClick={() => setSections({ ...sections, seoContent: `${sections.seoContent}\n\n## Heading`.trim() })} className="rounded border px-2 py-0.5 text-xs font-semibold hover:bg-slate-100">H2</button>
-                  </div>
-                </div>
-                <textarea
-                  rows={4}
-                  placeholder="Write detailed SEO content for Google ranking... (Use **bold**, *italic*, ## Heading)"
-                  value={sections.seoContent}
-                  onChange={(e) => setSections({ ...sections, seoContent: e.target.value })}
-                  className="w-full rounded border px-3 py-2 text-sm"
+                  rows={8}
+                  placeholder={"<h2>How Cosmetic Dentistry Improves Your Smile</h2>\n<p>Your content here...</p>"}
+                  value={fullPageContent}
+                  onChange={(e) => setFullPageContent(e.target.value)}
+                  className="w-full rounded border px-3 py-2 text-sm font-mono"
                 />
               </div>
 
@@ -799,6 +673,7 @@ function ServicesAdmin() {
                     seoContent: en.seoContent,
                     locales: langSections,
                     seo: seoMeta,
+                    fullPageContent: fullPageContent.trim(),
                   };
                   await supabase.from("services").update({
                     name: editing.name,

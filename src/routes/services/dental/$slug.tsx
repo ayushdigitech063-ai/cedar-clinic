@@ -309,6 +309,43 @@ function ServiceDetailPage() {
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean);
+  const fullPageHtml: string = (() => {
+    try {
+      const parsed = service?.content ? JSON.parse(service.content) : null;
+      const raw = typeof parsed?.fullPageContent === "string" ? parsed.fullPageContent.trim() : "";
+      return raw && /<[a-z][\s\S]*>/i.test(raw) ? raw : "";
+    } catch {
+      return "";
+    }
+  })();
+
+  const customSections: Array<{ heading: string; level?: "h2" | "h3"; body: string }> = (() => {
+    try {
+      const parsed = service?.content ? JSON.parse(service.content) : null;
+      if (typeof parsed?.fullPageContent === "string" && parsed.fullPageContent.trim()) {
+        const blocks: Array<{ heading: string; level?: "h2" | "h3"; body: string }> = [];
+        let current: { heading: string; level?: "h2" | "h3"; bodyLines: string[] } = { heading: "", bodyLines: [] };
+        for (const rawLine of parsed.fullPageContent.split("\n")) {
+          const line = rawLine.trim();
+          if (line.startsWith("### ")) {
+            if (current.heading || current.bodyLines.length) blocks.push({ heading: current.heading, level: current.level, body: current.bodyLines.join("\n") });
+            current = { heading: line.slice(4).trim(), level: "h3", bodyLines: [] };
+          } else if (line.startsWith("## ")) {
+            if (current.heading || current.bodyLines.length) blocks.push({ heading: current.heading, level: current.level, body: current.bodyLines.join("\n") });
+            current = { heading: line.slice(3).trim(), level: "h2", bodyLines: [] };
+          } else if (line) {
+            current.bodyLines.push(line);
+          }
+        }
+        if (current.heading || current.bodyLines.length) blocks.push({ heading: current.heading, level: current.level, body: current.bodyLines.join("\n") });
+        return blocks;
+      }
+      return Array.isArray(parsed?.customSections) ? parsed.customSections : [];
+    } catch {
+      return [];
+    }
+  })();
+
   const seoParagraphs = sections.seoContent
     .split(/\n\s*\n/)
     .map((p) => p.trim())
@@ -316,6 +353,40 @@ function ServiceDetailPage() {
 
   return (
     <div className="bg-white text-slate-900 overflow-x-hidden">
+      {fullPageHtml ? (
+        <>
+          <div
+            className="w-full"
+            dangerouslySetInnerHTML={{ __html: fullPageHtml }}
+          />
+          {(sections.beforeImage || sections.afterImage) && (
+            <section className="pb-12 px-4 md:px-8 bg-white">
+              <div className="w-full max-w-6xl mx-auto grid sm:grid-cols-2 gap-6">
+                {sections.beforeImage && (
+                  <div className="overflow-hidden rounded-xl border bg-slate-50">
+                    <div className="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-slate-500 border-b">Before</div>
+                    <img src={sections.beforeImage} alt={`${service?.name ?? "Treatment"} Before`} className="w-full h-72 object-cover" />
+                  </div>
+                )}
+                {sections.afterImage && (
+                  <div className="overflow-hidden rounded-xl border bg-slate-50">
+                    <div className="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-primary border-b">After</div>
+                    <img src={sections.afterImage} alt={`${service?.name ?? "Treatment"} After`} className="w-full h-72 object-cover" />
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+          {(sections as any).whyImage && (
+            <section className="pb-12 px-4 md:px-8 bg-white">
+              <div className="w-full max-w-6xl mx-auto overflow-hidden rounded-xl border bg-slate-50">
+                <img src={(sections as any).whyImage} alt={`Why Choose Cedar Clinic for ${service?.name ?? "Treatment"}`} className="w-full max-h-96 object-cover" />
+              </div>
+            </section>
+          )}
+        </>
+      ) : (
+        <>
       {/* 1. Centered Hero Section with Background Image */}
       <section
         className="relative overflow-hidden bg-primary text-white py-20 md:py-28 px-4"
@@ -360,10 +431,10 @@ function ServiceDetailPage() {
               variant="outline"
               className="gap-2 rounded-full border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white"
             >
-              <Link to="/contact">
+              <a href="tel:+96599481111">
                 <Phone className="h-4 w-4" />
-                {t("servicePage.contactUs")}
-              </Link>
+                +965 9948 1111
+              </a>
             </Button>
           </div>
         </div>
@@ -470,6 +541,60 @@ function ServiceDetailPage() {
       </section>
 
       {/* 5. Content (SEO Content Section) */}
+      {customSections.length > 0 && (
+        <section className="py-12 px-4 bg-white">
+          <div className="max-w-4xl mx-auto space-y-10">
+            {customSections.map((sec, idx) => {
+              const lines = sec.body.split("\n").map((l) => l.trim()).filter(Boolean);
+              const tableRows = lines.filter((l) => l.startsWith("|") && l.endsWith("|"));
+              const nonTableLines = lines.filter((l) => !(l.startsWith("|") && l.endsWith("|")));
+
+              return (
+                <div key={idx} className="space-y-3">
+                  {sec.heading && (sec.level === "h3" ? (
+                    <h3 className="text-xl font-semibold text-slate-900">{sec.heading}</h3>
+                  ) : (
+                    <h2 className="text-2xl md:text-3xl font-semibold text-slate-900">{sec.heading}</h2>
+                  ))}
+                  {nonTableLines.map((line, i) =>
+                    line.startsWith("- ") ? (
+                      <div key={i} className="flex items-start gap-2.5 text-slate-700">
+                        <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-1" />
+                        <span>{line.slice(2)}</span>
+                      </div>
+                    ) : (
+                      <p key={i} className="text-slate-700 leading-relaxed">{line}</p>
+                    ),
+                  )}
+                  {tableRows.length > 0 && (
+                    <div className="overflow-x-auto rounded-lg border border-slate-200">
+                      <table className="w-full text-sm text-left">
+                        <thead className="bg-slate-50 text-slate-900 font-semibold">
+                          <tr>
+                            {tableRows[0].slice(1, -1).split("|").map((cell, cIdx) => (
+                              <th key={cIdx} className="px-4 py-3 border-b border-slate-200">{cell.trim()}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-200">
+                          {tableRows.slice(1).map((row, rIdx) => (
+                            <tr key={rIdx} className="bg-white">
+                              {row.slice(1, -1).split("|").map((cell, cIdx) => (
+                                <td key={cIdx} className="px-4 py-3 text-slate-700">{cell.trim()}</td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {seoParagraphs.length > 0 && (
         <section className="border-t border-b bg-slate-50/50 py-14 px-4">
           <div className="max-w-5xl mx-auto space-y-4">
@@ -548,11 +673,51 @@ function ServiceDetailPage() {
         </section>
       )}
 
-      {/* Teeth Whitening Details */}
+      {/* Teeth Whitening / Procedure Details */}
       {sections.whiteningInfo && (
         <section className="bg-slate-50/70 border-t py-12 px-4">
           <div className="max-w-4xl mx-auto space-y-4 text-slate-700 leading-relaxed">
-            {sections.whiteningInfo.split(/\n\s*\n/).map((p, idx) => renderRichParagraph(p, idx))}
+            {sections.whiteningInfo.split(/\n\s*\n/).map((block, idx) => {
+              const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+              if (lines.length >= 2 && lines.every((l) => l.includes("|"))) {
+                const rows = lines.map((l) => l.split("|").map((c) => c.trim()));
+                return (
+                  <div key={idx} className="overflow-x-auto rounded-2xl border bg-white shadow-sm my-4">
+                    <table className="w-full text-left border-collapse text-sm">
+                      <thead>
+                        <tr className="bg-slate-50 border-b text-slate-900 font-semibold">
+                          {rows[0].map((cell, ci) => (
+                            <th key={ci} className="p-3.5">{cell}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y">
+                        {rows.slice(1).map((row, ri) => (
+                          <tr key={ri} className="hover:bg-slate-50/50">
+                            {row.map((cell, ci) => (
+                              <td key={ci} className={`p-3.5 ${ci === 0 ? "font-medium text-slate-900" : "text-slate-600"}`}>{cell}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              }
+              if (lines.length >= 1 && lines.every((l) => /^[-•]\s+/.test(l))) {
+                return (
+                  <ul key={idx} className="space-y-2 pl-1">
+                    {lines.map((l, li) => (
+                      <li key={li} className="flex items-start gap-2">
+                        <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-1" />
+                        <span>{l.replace(/^[-•]\s+/, "")}</span>
+                      </li>
+                    ))}
+                  </ul>
+                );
+              }
+              return renderRichParagraph(block, idx);
+            })}
           </div>
         </section>
       )}
@@ -726,10 +891,10 @@ function ServiceDetailPage() {
               variant="outline"
               className="rounded-full border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white gap-2"
             >
-              <Link to="/contact">
+              <a href="tel:+96599481111">
                 <Phone className="h-4 w-4" />
-                {t("servicePage.contactUs")}
-              </Link>
+                +965 9948 1111
+              </a>
             </Button>
           </div>
         </div>
@@ -757,6 +922,8 @@ function ServiceDetailPage() {
             </div>
           </div>
         </section>
+      )}
+        </>
       )}
     </div>
   );
