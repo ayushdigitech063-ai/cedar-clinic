@@ -31,6 +31,7 @@ import { Route as TeethWhiteningProfessionalVsAtHomeSalmiyaRouteImport } from '.
 import { Route as UnderstandingHighCholesterolWhatYourNumbersMeanRouteImport } from './routes/understanding-high-cholesterol-what-your-numbers-mean'
 import { Route as UnderstandingPcosSymptomsDiagnosisTreatmentRouteImport } from './routes/understanding-pcos-symptoms-diagnosis-treatment'
 import { Route as WhyDentalCareIsCrucialRouteImport } from './routes/why-dental-care-is-crucial'
+import { Route as ServicesCategorySlugRouteImport } from './routes/services/$category/$slug'
 import { Route as ServicesDentalSlugRouteImport } from './routes/services/dental/$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -150,6 +151,11 @@ const WhyDentalCareIsCrucialRoute = WhyDentalCareIsCrucialRouteImport.update({
   path: '/why-dental-care-is-crucial',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesCategorySlugRoute = ServicesCategorySlugRouteImport.update({
+  id: '/services/$category/$slug',
+  path: '/services/$category/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesDentalSlugRoute = ServicesDentalSlugRouteImport.update({
   id: '/services/dental/$slug',
   path: '/services/dental/$slug',
@@ -179,6 +185,7 @@ export interface FileRoutesByFullPath {
   '/understanding-high-cholesterol-what-your-numbers-mean': typeof UnderstandingHighCholesterolWhatYourNumbersMeanRoute
   '/understanding-pcos-symptoms-diagnosis-treatment': typeof UnderstandingPcosSymptomsDiagnosisTreatmentRoute
   '/why-dental-care-is-crucial': typeof WhyDentalCareIsCrucialRoute
+  '/services/$category/$slug': typeof ServicesCategorySlugRoute
   '/services/dental/$slug': typeof ServicesDentalSlugRoute
 }
 export interface FileRoutesByTo {
@@ -204,6 +211,7 @@ export interface FileRoutesByTo {
   '/understanding-high-cholesterol-what-your-numbers-mean': typeof UnderstandingHighCholesterolWhatYourNumbersMeanRoute
   '/understanding-pcos-symptoms-diagnosis-treatment': typeof UnderstandingPcosSymptomsDiagnosisTreatmentRoute
   '/why-dental-care-is-crucial': typeof WhyDentalCareIsCrucialRoute
+  '/services/$category/$slug': typeof ServicesCategorySlugRoute
   '/services/dental/$slug': typeof ServicesDentalSlugRoute
 }
 export interface FileRoutesById {
@@ -230,6 +238,7 @@ export interface FileRoutesById {
   '/understanding-high-cholesterol-what-your-numbers-mean': typeof UnderstandingHighCholesterolWhatYourNumbersMeanRoute
   '/understanding-pcos-symptoms-diagnosis-treatment': typeof UnderstandingPcosSymptomsDiagnosisTreatmentRoute
   '/why-dental-care-is-crucial': typeof WhyDentalCareIsCrucialRoute
+  '/services/$category/$slug': typeof ServicesCategorySlugRoute
   '/services/dental/$slug': typeof ServicesDentalSlugRoute
 }
 export interface FileRouteTypes {
@@ -257,6 +266,7 @@ export interface FileRouteTypes {
     | '/understanding-high-cholesterol-what-your-numbers-mean'
     | '/understanding-pcos-symptoms-diagnosis-treatment'
     | '/why-dental-care-is-crucial'
+    | '/services/$category/$slug'
     | '/services/dental/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -282,6 +292,7 @@ export interface FileRouteTypes {
     | '/understanding-high-cholesterol-what-your-numbers-mean'
     | '/understanding-pcos-symptoms-diagnosis-treatment'
     | '/why-dental-care-is-crucial'
+    | '/services/$category/$slug'
     | '/services/dental/$slug'
   id:
     | '__root__'
@@ -307,6 +318,7 @@ export interface FileRouteTypes {
     | '/understanding-high-cholesterol-what-your-numbers-mean'
     | '/understanding-pcos-symptoms-diagnosis-treatment'
     | '/why-dental-care-is-crucial'
+    | '/services/$category/$slug'
     | '/services/dental/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -333,6 +345,7 @@ export interface RootRouteChildren {
   UnderstandingHighCholesterolWhatYourNumbersMeanRoute: typeof UnderstandingHighCholesterolWhatYourNumbersMeanRoute
   UnderstandingPcosSymptomsDiagnosisTreatmentRoute: typeof UnderstandingPcosSymptomsDiagnosisTreatmentRoute
   WhyDentalCareIsCrucialRoute: typeof WhyDentalCareIsCrucialRoute
+  ServicesCategorySlugRoute: typeof ServicesCategorySlugRoute
   ServicesDentalSlugRoute: typeof ServicesDentalSlugRoute
 }
 
@@ -492,6 +505,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhyDentalCareIsCrucialRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/$category/$slug': {
+      id: '/services/$category/$slug'
+      path: '/services/$category/$slug'
+      fullPath: '/services/$category/$slug'
+      preLoaderRoute: typeof ServicesCategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/dental/$slug': {
       id: '/services/dental/$slug'
       path: '/services/dental/$slug'
@@ -530,6 +550,7 @@ const rootRouteChildren: RootRouteChildren = {
   UnderstandingPcosSymptomsDiagnosisTreatmentRoute:
     UnderstandingPcosSymptomsDiagnosisTreatmentRoute,
   WhyDentalCareIsCrucialRoute: WhyDentalCareIsCrucialRoute,
+  ServicesCategorySlugRoute: ServicesCategorySlugRoute,
   ServicesDentalSlugRoute: ServicesDentalSlugRoute,
 }
 export const routeTree = rootRouteImport

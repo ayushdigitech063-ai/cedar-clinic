@@ -255,7 +255,7 @@ export function Header() {
                         <DropdownMenuSubContent className="w-60 max-h-80 overflow-y-auto">
                           {subs.map((sub) => (
                             <DropdownMenuItem key={sub.id} asChild className="cursor-pointer">
-                              <Link to="/services/dental/$slug" params={{ slug: sub.slug }}>{sub.name}</Link>
+                              <Link to="/services/$category/$slug" params={{ category: s.to.slice(1), slug: sub.slug }}>{sub.name}</Link>
                             </DropdownMenuItem>
                           ))}
                         </DropdownMenuSubContent>
@@ -383,8 +383,8 @@ export function Header() {
                                 {(subsByRoute[s.to] ?? []).map((sub) => (
                                   <Link
                                     key={sub.id}
-                                    to="/services/dental/$slug"
-                                    params={{ slug: sub.slug }}
+                                    to="/services/$category/$slug"
+                                    params={{ category: s.to.slice(1), slug: sub.slug }}
                                     onClick={() => setOpen(false)}
                                     className="py-1.5 px-2 text-sm text-muted-foreground hover:text-foreground rounded-md"
                                   >

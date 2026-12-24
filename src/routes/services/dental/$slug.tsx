@@ -35,54 +35,54 @@ function parseMetaHtml(html: string): Array<Record<string, string>> {
   return tags;
 }
 
-export const Route = createFileRoute("/services/dental/$slug")({
-  loader: async ({ params }) => {
-    const { data } = await supabase
-      .from("services")
-      .select("name,seo_title,content")
-      .eq("slug", params.slug)
-      .maybeSingle();
-    return data ?? null;
-  },
-  head: ({ loaderData }) => {
-    if (!loaderData) return {};
-    let seo: { metaTitle?: string; metaDescription?: string; ogHtml?: string; xCardHtml?: string; schemaJson?: string } = {};
+export const serviceLoader = async ({ params }: { params: { slug: string } }) => {
+  const { data } = await supabase
+    .from("services")
+    .select("name,seo_title,content")
+    .eq("slug", params.slug)
+    .maybeSingle();
+  return data ?? null;
+};
+
+export const serviceHead = ({ loaderData }: { loaderData: Awaited<ReturnType<typeof serviceLoader>> | undefined }) => {
+  if (!loaderData) return {};
+  let seo: { metaTitle?: string; metaDescription?: string; ogHtml?: string; xCardHtml?: string; schemaJson?: string } = {};
+  try {
+    const parsed = loaderData.content ? JSON.parse(loaderData.content) : null;
+    if (parsed?.seo && typeof parsed.seo === "object") seo = parsed.seo;
+  } catch { /* ignore */ }
+
+  const title = seo.metaTitle?.trim() || loaderData.seo_title?.trim() || `${loaderData.name} | Cedar Clinic`;
+  const description = seo.metaDescription?.trim();
+  const meta: Array<Record<string, string>> = [
+    { title },
+    { property: "og:title", content: title },
+    { name: "twitter:title", content: title },
+  ];
+  if (description) {
+    meta.push(
+      { name: "description", content: description },
+      { property: "og:description", content: description },
+      { name: "twitter:description", content: description },
+    );
+  }
+  if (seo.ogHtml) meta.push(...parseMetaHtml(seo.ogHtml));
+  if (seo.xCardHtml) meta.push(...parseMetaHtml(seo.xCardHtml));
+
+  const scripts: Array<{ type: string; children: string }> = [];
+  if (seo.schemaJson?.trim()) {
     try {
-      const parsed = loaderData.content ? JSON.parse(loaderData.content) : null;
-      if (parsed?.seo && typeof parsed.seo === "object") seo = parsed.seo;
-    } catch { /* ignore */ }
+      JSON.parse(seo.schemaJson);
+      scripts.push({ type: "application/ld+json", children: seo.schemaJson.trim() });
+    } catch { /* ignore invalid JSON */ }
+  }
 
-    const title = seo.metaTitle?.trim() || loaderData.seo_title?.trim() || `${loaderData.name} | Cedar Clinic`;
-    const description = seo.metaDescription?.trim();
-    const meta: Array<Record<string, string>> = [
-      { title },
-      { property: "og:title", content: title },
-      { name: "twitter:title", content: title },
-    ];
-    if (description) {
-      meta.push(
-        { name: "description", content: description },
-        { property: "og:description", content: description },
-        { name: "twitter:description", content: description },
-      );
-    }
-    if (seo.ogHtml) {
-      meta.push(...parseMetaHtml(seo.ogHtml));
-    }
-    if (seo.xCardHtml) {
-      meta.push(...parseMetaHtml(seo.xCardHtml));
-    }
+  return { meta, scripts };
+};
 
-    const scripts: Array<{ type: string; children: string }> = [];
-    if (seo.schemaJson?.trim()) {
-      try {
-        JSON.parse(seo.schemaJson);
-        scripts.push({ type: "application/ld+json", children: seo.schemaJson.trim() });
-      } catch { /* ignore invalid JSON */ }
-    }
-
-    return { meta, scripts };
-  },
+export const Route = createFileRoute("/services/dental/$slug")({
+  loader: serviceLoader,
+  head: serviceHead,
   component: ServiceDetailPage,
 });
 
@@ -239,7 +239,7 @@ function renderRichParagraph(text: string, idx: number) {
   );
 }
 
-function ServiceDetailPage() {
+export function ServiceDetailPage() {
   const { slug } = Route.useParams();
   const { t, i18n } = useTranslation();
   const [service, setService] = useState<ServiceDetail | null>(null);
