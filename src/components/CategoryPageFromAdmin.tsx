@@ -39,5 +39,13 @@ export function CategoryPageFromAdmin({ catSlug, title }: { catSlug: string; tit
     );
   }
 
-  return <div className="w-full bg-white text-slate-900" dangerouslySetInnerHTML={{ __html: html }} />;
+  const cleanHtml = (() => {
+    if (!html) return "";
+    const styleMatches = html.match(/<style[\s\S]*?<\/style>/gi)?.join("\n") ?? "";
+    const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+    if (bodyMatch) return `${styleMatches}\n${bodyMatch[1]}`;
+    return html;
+  })();
+
+  return <div className="w-full bg-white text-slate-900" dangerouslySetInnerHTML={{ __html: cleanHtml }} />;
 }
