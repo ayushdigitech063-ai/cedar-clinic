@@ -1,6 +1,69 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
+function parseMetaHtml(html: string): Array<Record<string, string>> {
+  if (!html.trim()) return [];
+  const tags: Array<Record<string, string>> = [];
+  const metaRegex = /<meta\s+([^>]+?)\s*\/?>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = metaRegex.exec(html)) !== null) {
+    const attrs: Record<string, string> = {};
+    const attrRegex = /([a-zA-Z0-9:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+    let attrMatch: RegExpExecArray | null;
+    while ((attrMatch = attrRegex.exec(match[1])) !== null) {
+      attrs[attrMatch[1]] = attrMatch[2] ?? attrMatch[3] ?? "";
+    }
+    if (Object.keys(attrs).length > 0) tags.push(attrs);
+  }
+  return tags;
+}
+
+export async function categoryLoader(catSlug: string) {
+  const { data } = await supabase
+    .from("services")
+    .select("name,seo_title,content")
+    .ilike("slug", `__cat_%${catSlug.slice(0, 4)}%`)
+    .limit(1)
+    .maybeSingle();
+  return data ?? null;
+}
+
+export function categoryHead({ loaderData }: { loaderData: Awaited<ReturnType<typeof categoryLoader>> | undefined }) {
+  if (!loaderData) return {};
+  let seo: { metaTitle?: string; metaDescription?: string; ogHtml?: string; xCardHtml?: string; schemaJson?: string } = {};
+  try {
+    const parsed = loaderData.content ? JSON.parse(loaderData.content) : null;
+    if (parsed?.seo && typeof parsed.seo === "object") seo = parsed.seo;
+  } catch { /* ignore */ }
+
+  const title = seo.metaTitle?.trim() || loaderData.seo_title?.trim() || `${loaderData.name} | Cedar Clinic`;
+  const description = seo.metaDescription?.trim();
+  const meta: Array<Record<string, string>> = [
+    { title },
+    { property: "og:title", content: title },
+    { name: "twitter:title", content: title },
+  ];
+  if (description) {
+    meta.push(
+      { name: "description", content: description },
+      { property: "og:description", content: description },
+      { name: "twitter:description", content: description },
+    );
+  }
+  if (seo.ogHtml) meta.push(...parseMetaHtml(seo.ogHtml));
+  if (seo.xCardHtml) meta.push(...parseMetaHtml(seo.xCardHtml));
+
+  const scripts: Array<{ type: string; children: string }> = [];
+  if (seo.schemaJson?.trim()) {
+    try {
+      JSON.parse(seo.schemaJson);
+      scripts.push({ type: "application/ld+json", children: seo.schemaJson.trim() });
+    } catch { /* ignore invalid JSON */ }
+  }
+
+  return { meta, scripts };
+}
+
 export function CategoryPageFromAdmin({ catSlug, title }: { catSlug: string; title: string }) {
   const [html, setHtml] = useState<string | null>(null);
 
