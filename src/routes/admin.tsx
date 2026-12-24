@@ -272,10 +272,12 @@ function CategoriesAdmin() {
                   const catSlug = `__cat_${editingCat.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
                   const payload = JSON.stringify({ fullPageContent: catHtml.trim(), seo: catSeo });
                   const { data: existing } = await supabase.from("services").select("id").eq("slug", catSlug).maybeSingle();
-                  if (existing) {
-                    await supabase.from("services").update({ seo_title: catSeo.metaTitle || null, content: payload }).eq("id", existing.id);
-                  } else {
-                    await supabase.from("services").insert({ category_id: editingCat.id, name: editingCat.name, slug: catSlug, seo_title: catSeo.metaTitle || null, content: payload });
+                  const res = existing
+                    ? await supabase.from("services").update({ seo_title: catSeo.metaTitle || null, content: payload }).eq("id", existing.id)
+                    : await supabase.from("services").insert({ category_id: editingCat.id, name: editingCat.name, slug: catSlug, seo_title: catSeo.metaTitle || null, content: payload });
+                  if (res.error) {
+                    alert(`Save failed: ${res.error.message}`);
+                    return;
                   }
                   setEditingCat(null);
                 }}
