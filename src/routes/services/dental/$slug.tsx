@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -240,7 +240,7 @@ function renderRichParagraph(text: string, idx: number) {
 }
 
 export function ServiceDetailPage() {
-  const { slug } = Route.useParams();
+  const { slug = "" } = useParams({ strict: false }) as { slug?: string };
   const { t, i18n } = useTranslation();
   const [service, setService] = useState<ServiceDetail | null>(null);
   const [relatedSubs, setRelatedSubs] = useState<{ id: string; name: string; slug: string; seo_title: string | null }[]>([]);
